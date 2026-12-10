@@ -1,0 +1,3734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#064e3b" id="metaThemeColor" />
+  <title>Gaudhan Dairy Pro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-alt: #f8faf9;
+      --surface-hover: #f1f5f3;
+      --border: #e2e8e4;
+      --border-strong: #cbd5d0;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-deep: #064e3b;
+      --emerald-light: #d1fae5;
+      --emerald-soft: #ecfdf5;
+
+      --gold: #d97706;
+      --gold-bright: #f59e0b;
+      --gold-light: #fef3c7;
+      --gold-soft: #fffbeb;
+
+      --rose: #e11d48;
+      --rose-light: #ffe4e6;
+      --rose-soft: #fff1f2;
+
+      --blue: #2563eb;
+      --blue-light: #dbeafe;
+      --blue-soft: #eff6ff;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 6px 20px rgba(6, 78, 59, 0.08);
+      --shadow-lg: 0 14px 36px rgba(6, 78, 59, 0.16);
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --radius-lg: 18px;
+      --radius-md: 13px;
+      --radius-sm: 10px;
+    }
+
+    html.dark {
+      --bg: #071310;
+      --surface: #0e1f1b;
+      --surface-alt: #132923;
+      --surface-hover: #19352d;
+      --border: #1e3b33;
+      --border-strong: #2b5046;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --emerald-deep: #022c22;
+      --emerald-light: rgba(16, 185, 129, 0.2);
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+
+      --gold: #f59e0b;
+      --gold-bright: #fbbf24;
+      --gold-light: rgba(245, 158, 11, 0.22);
+      --gold-soft: rgba(245, 158, 11, 0.12);
+
+      --rose: #fb7185;
+      --rose-light: rgba(244, 63, 94, 0.22);
+      --rose-soft: rgba(244, 63, 94, 0.12);
+
+      --blue: #60a5fa;
+      --blue-light: rgba(59, 130, 246, 0.22);
+      --blue-soft: rgba(59, 130, 246, 0.12);
+
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.36);
+      --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    input, textarea, select {
+      user-select: text;
+      font-family: inherit;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* ==================== CLEAN ZERO-OVERLAP TOP HEADER ==================== */
+    .topbar {
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #064e3b 0%, #047857 58%, #059669 100%);
+      color: #ffffff;
+      padding-top: var(--safe-top);
+      box-shadow: 0 4px 18px rgba(6, 78, 59, 0.24);
+      z-index: 30;
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 100%);
+      color: #064e3b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .brand-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+
+    .save-status {
+      font-size: 11px;
+      font-weight: 600;
+      color: #a7f3d0;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dot-live {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+      flex-shrink: 0;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .hdr-qr-btn {
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .hdr-qr-btn:active { transform: scale(0.94); background: rgba(255,255,255,0.22); }
+
+    .hdr-fs-btn {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 11px;
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #064e3b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+      transition: transform 0.12s ease;
+    }
+    .hdr-fs-btn:active { transform: scale(0.92); }
+
+    .demo-strip {
+      background: #fef3c7;
+      color: #78350f;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-top: 1px solid #fde68a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    html.dark .demo-strip {
+      background: #451a03;
+      color: #fde68a;
+      border-top-color: #78350f;
+    }
+    .demo-strip-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .demo-strip button {
+      background: #92400e;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .demo-strip .demo-dismiss {
+      background: transparent;
+      color: inherit;
+      padding: 3px 6px;
+      font-size: 13px;
+    }
+
+    /* ==================== MAIN SCROLLABLE VIEWPORT ==================== */
+    .viewport {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+      padding-bottom: calc(88px + var(--safe-bottom));
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 12px 24px;
+    }
+
+    /* ==================== NATIVE ANDROID BOTTOM NAVIGATION ==================== */
+    .bottom-nav {
+      flex-shrink: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding-bottom: var(--safe-bottom);
+      box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.06);
+      z-index: 30;
+    }
+
+    .bottom-nav-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px 7px;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 0;
+      transition: color 0.15s ease;
+    }
+
+    .nav-btn .nav-pill {
+      padding: 5px 15px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-btn.active {
+      color: var(--emerald-dark);
+      font-weight: 800;
+    }
+    html.dark .nav-btn.active { color: #34d399; }
+
+    .nav-btn.active .nav-pill {
+      background: var(--emerald-light);
+      color: var(--emerald-deep);
+      transform: translateY(-1px);
+    }
+    html.dark .nav-btn.active .nav-pill {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+    }
+
+    /* ==================== CARDS, TYPOGRAPHY & LAYOUT ==================== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, #064e3b 0%, #047857 52%, #065f46 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.24) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-glass-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .hero-glass-box {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 13px;
+      padding: 9px 10px;
+      backdrop-filter: blur(6px);
+    }
+
+    .row { display: flex; align-items: center; gap: 8px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .row-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+
+    .hidden { display: none !important; }
+    .text-2xs { font-size: 10px; }
+    .text-xs { font-size: 11px; }
+    .text-sm { font-size: 13px; }
+    .text-base { font-size: 15px; }
+    .text-lg { font-size: 18px; }
+    .text-xl { font-size: 24px; }
+    .text-2xl { font-size: 30px; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .muted { color: var(--muted); }
+    .text-emerald { color: var(--emerald-dark); }
+    html.dark .text-emerald { color: #34d399; }
+    .text-gold { color: var(--gold); }
+    .text-rose { color: var(--rose); }
+    .text-blue { color: var(--blue); }
+    .mt-1 { margin-top: 4px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mb-1 { margin-bottom: 4px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+    .w-full { width: 100%; }
+
+    /* ==================== BUTTONS ==================== */
+    .btn {
+      min-height: 40px;
+      padding: 8px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease, opacity 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-sm { min-height: 34px; padding: 6px 10px; font-size: 11px; border-radius: var(--radius-sm); }
+    .btn-xs { min-height: 28px; padding: 4px 8px; font-size: 10px; border-radius: 8px; }
+
+    .btn-primary { background: var(--emerald-dark); color: #ffffff; }
+    .btn-emerald-soft { background: var(--emerald-soft); color: var(--emerald-dark); border-color: var(--emerald-light); }
+    html.dark .btn-emerald-soft { color: #6ee7b7; }
+
+    .btn-gold { background: var(--gold); color: #ffffff; }
+    .btn-gold-soft { background: var(--gold-soft); color: #92400e; border-color: var(--gold-light); }
+    html.dark .btn-gold-soft { color: #fde68a; }
+
+    .btn-rose { background: var(--rose); color: #ffffff; }
+    .btn-rose-soft { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-light); }
+
+    .btn-blue-soft { background: var(--blue-soft); color: var(--blue); border-color: var(--blue-light); }
+    .btn-whatsapp { background: #16a34a; color: #ffffff; }
+    .btn-ghost { background: var(--surface-alt); color: var(--text); border-color: var(--border); }
+
+    .btn-icon {
+      width: 34px;
+      height: 34px;
+      min-height: 34px;
+      padding: 0;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-soft);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .btn-icon:active { transform: scale(0.92); }
+    .btn-icon.edit { color: var(--blue); background: var(--blue-soft); border-color: var(--blue-light); }
+    .btn-icon.del { color: var(--rose); background: var(--rose-soft); border-color: var(--rose-light); }
+    .btn-icon.wa { color: #16a34a; background: var(--emerald-soft); border-color: var(--emerald-light); }
+
+    /* ==================== INPUTS ==================== */
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 11px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--emerald);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16);
+    }
+    .label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    /* ==================== SEGMENTED CONTROLS & PILLS ==================== */
+    .seg-control {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+    }
+    .seg-btn {
+      min-height: 36px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .seg-btn.active { background: var(--emerald-dark); color: #ffffff; box-shadow: 0 2px 6px rgba(4, 120, 87, 0.25); }
+    .seg-btn.active-gold { background: var(--gold); color: #ffffff; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25); }
+
+    .subtabs-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .subtab-btn {
+      min-height: 36px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .subtab-btn.active {
+      background: var(--emerald-dark);
+      color: #ffffff;
+    }
+
+    .chips-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .chips-scroll::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-soft);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--emerald-dark);
+      color: #ffffff;
+      border-color: var(--emerald-dark);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .badge-emerald { background: var(--emerald-light); color: var(--emerald-deep); }
+    html.dark .badge-emerald { color: #6ee7b7; }
+    .badge-gold { background: var(--gold-light); color: #92400e; }
+    html.dark .badge-gold { color: #fde68a; }
+    .badge-rose { background: var(--rose-light); color: var(--rose); }
+    .badge-blue { background: var(--blue-light); color: var(--blue); }
+    .badge-slate { background: var(--surface-hover); color: var(--text-soft); }
+
+    /* ==================== PROGRESS & CHARTS ==================== */
+    .progress-track {
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .chart-bars {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      align-items: end;
+      height: 120px;
+      padding-top: 18px;
+    }
+    .chart-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      cursor: pointer;
+    }
+    .chart-val {
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .chart-bar-bg {
+      width: 100%;
+      max-width: 28px;
+      height: 76px;
+      background: var(--surface-alt);
+      border-radius: 8px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .chart-bar-fill {
+      width: 100%;
+      border-radius: 6px 6px 0 0;
+      background: linear-gradient(180deg, #10b981, #047857);
+      transition: height 0.35s ease;
+    }
+    .chart-bar-fill.gold {
+      background: linear-gradient(180deg, #fbbf24, #d97706);
+    }
+    .chart-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    /* ==================== ENTITY CARDS ==================== */
+    .entity-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 17px;
+      padding: 13px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .entity-card.state-delivered {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+    .entity-card.state-absent {
+      border-color: var(--rose);
+      background: var(--rose-soft);
+    }
+    .entity-card.state-paused {
+      opacity: 0.65;
+      border-style: dashed;
+    }
+
+    .date-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 4px;
+    }
+    .date-nav input[type="date"], .date-nav input[type="month"] {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      text-align: center;
+      outline: none;
+    }
+
+    /* ==================== MODALS & SLIDE-UP BOTTOM SHEETS ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.62);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      animation: fadeIn 0.15s ease-out;
+    }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+    }
+    .modal-sheet {
+      background: var(--surface);
+      color: var(--text);
+      width: 100%;
+      max-width: 560px;
+      max-height: 92dvh;
+      border-radius: 24px 24px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.28);
+      animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @media (min-width: 640px) {
+      .modal-sheet { border-radius: 22px; }
+    }
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      margin: 9px auto 2px;
+      flex-shrink: 0;
+    }
+    .modal-header {
+      padding: 10px 16px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { transform: translateY(28px); opacity: 0.7; } to { transform: translateY(0); opacity: 1; } }
+
+    /* ==================== TOAST WITH 5s UNDO ==================== */
+    .toast {
+      position: fixed;
+      bottom: calc(80px + var(--safe-bottom));
+      left: 12px;
+      right: 12px;
+      max-width: 440px;
+      margin: 0 auto;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 14px;
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 95;
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .toast.show { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    .toast-undo {
+      background: #fbbf24;
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Tables */
+    .mini-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .mini-table th, .mini-table td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    .mini-table th { background: var(--surface-alt); color: var(--muted); font-weight: 800; font-size: 10px; text-transform: uppercase; }
+
+    /* Dark Mode Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: var(--border-strong);
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+    .slider::before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background: #ffffff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    .switch input:checked + .slider { background: var(--emerald); }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ==================== CLEAN, ZERO-OVERLAP TOP HEADER ==================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8"/><path d="M9 2v2.8a4 4 0 0 1-.7 2.2l-.6 1A4 4 0 0 0 7 10.2V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9.8a4 4 0 0 0-.7-2.2l-.6-1A4 4 0 0 1 15 4.8V2"/><path d="M7 15a6.5 6.5 0 0 1 5 0 6.5 6.5 0 0 0 5 0"/></svg>
+        </div>
+        <div class="brand-meta">
+          <div class="brand-title" id="hdrDairyName">Gaudhan Dairy Pro</div>
+          <div class="save-status">
+            <span class="dot-live"></span>
+            <span id="saveStatusText">Saved • Offline Ready</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="hdr-qr-btn" onclick="openFullscreenQrModal()" title="Show Payment QR">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6"/></svg>
+          <span>QR</span>
+        </button>
+        <button id="fsBtn" class="hdr-fs-btn" onclick="toggleFullScreen()" aria-label="Toggle Fullscreen" title="Toggle Fullscreen">
+          <svg id="fsIconExpand" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+          <svg id="fsIconCompress" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h3a2 2 0 0 1 2 2v3"/><path d="M20 14h-3a2 2 0 0 0-2 2v3"/><path d="M9 5v3a2 2 0 0 1-2 2H4"/><path d="M15 5v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="demoBanner" class="demo-strip hidden">
+      <span>Sample 10-Day Data Loaded</span>
+      <div class="demo-strip-actions">
+        <button onclick="openModal('clearDemoModal')">Clear &amp; Start Fresh</button>
+        <button class="demo-dismiss" onclick="dismissDemoBanner()" title="Hide">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN SCROLLABLE VIEWPORT ==================== -->
+  <main class="viewport" id="mainViewport">
+    <div class="container">
+
+      <!-- ==================== TAB 1: DASHBOARD ==================== -->
+      <section id="tab-home" class="tab-view">
+        <!-- Month Selector -->
+        <div class="date-nav mb-3">
+          <button class="btn-icon" onclick="shiftActiveMonth(-1)" title="Previous Month">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <input type="month" id="homeMonth" onchange="syncActiveMonth(this.value)" />
+          <button class="btn-icon" onclick="shiftActiveMonth(1)" title="Next Month">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+        <!-- Hero Glassmorphic Emerald Card -->
+        <div class="hero-card">
+          <div class="row-between">
+            <div>
+              <div class="text-2xs font-extrabold" style="color:#fde68a; letter-spacing:0.6px; text-transform:uppercase;">Monthly Net Profit</div>
+              <div class="text-2xl font-extrabold mt-1" id="hmNet">₹0</div>
+            </div>
+            <div style="text-align:right;">
+              <span id="hmMargin" class="badge" style="background:rgba(255,255,255,0.18); color:#fde68a; font-size:11px; padding:4px 10px;">0.0% Margin</span>
+              <div class="text-xs mt-1" style="color:#a7f3d0;" id="hmSoldL">0 L billed</div>
+            </div>
+          </div>
+
+          <div class="hero-glass-grid">
+            <div class="hero-glass-box">
+              <div class="text-2xs" style="color:#a7f3d0;">Revenue</div>
+              <div class="text-sm font-extrabold mt-1" id="hmRev">₹0</div>
+            </div>
+            <div class="hero-glass-box">
+              <div class="text-2xs" style="color:#fde68a;">Milk COGS</div>
+              <div class="text-sm font-extrabold mt-1" id="hmCost">₹0</div>
+            </div>
+            <div class="hero-glass-box">
+              <div class="text-2xs" style="color:#fecdd3;">Toto &amp; Ops</div>
+              <div class="text-sm font-extrabold mt-1" id="hmExp">₹0</div>
+            </div>
+          </div>
+
+          <!-- Break-Even Progress -->
+          <div class="mt-3">
+            <div class="row-between text-2xs" style="color:#d1fae5; margin-bottom:4px;">
+              <span>Daily Avg vs Break-Even (10.7 L/day)</span>
+              <strong id="hmBeText">0 L/day</strong>
+            </div>
+            <div class="progress-track" style="background:rgba(255,255,255,0.18); height:7px;">
+              <div id="hmBeBar" class="progress-fill" style="background:#fbbf24; width:0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Due Receivables vs Payables Split -->
+        <div class="grid-2 mb-3">
+          <div class="card" style="margin-bottom:0; border-left:4px solid var(--emerald);">
+            <div class="text-2xs font-extrabold muted" style="text-transform:uppercase;">Customer Se Lena Baki</div>
+            <div class="text-lg font-extrabold text-emerald mt-1" id="hmCustDue">₹0</div>
+            <div class="text-2xs muted">1st–5th Collection Cycle</div>
+            <button class="btn btn-xs btn-emerald-soft w-full mt-2" onclick="switchTab('hisab'); setHisabSub('customers');">Collect Bills →</button>
+          </div>
+          <div class="card" style="margin-bottom:0; border-left:4px solid var(--gold);">
+            <div class="text-2xs font-extrabold muted" style="text-transform:uppercase;">Kisaan Ko Dena Baki</div>
+            <div class="text-lg font-extrabold text-gold mt-1" id="hmFarmDue">₹0</div>
+            <div class="text-2xs muted">7th–10th Payout Cycle</div>
+            <button class="btn btn-xs btn-gold-soft w-full mt-2" onclick="switchTab('hisab'); setHisabSub('farmers');">Settle Payouts →</button>
+          </div>
+        </div>
+
+        <!-- Visual 2 x 25L Canister Fill Meters -->
+        <div class="card">
+          <div class="row-between mb-2">
+            <div>
+              <div class="text-sm font-extrabold">2 × 25L Canister Fill Meters</div>
+              <div class="text-xs muted">Today (<span id="homeDateLbl"></span>): Gaon vs City</div>
+            </div>
+            <span id="homeReconBadge" class="badge badge-emerald">Balanced</span>
+          </div>
+
+          <div class="grid-2">
+            <div style="background:var(--gold-soft); border:1px solid var(--gold-light); border-radius:13px; padding:10px;">
+              <div class="row-between text-xs font-extrabold text-gold">
+                <span>Morning (50L)</span>
+                <span id="hmMornRatio">0 / 50 L</span>
+              </div>
+              <div class="grid-2 mt-2" style="gap:5px;">
+                <div>
+                  <div class="text-2xs muted">Can 1 (25L)</div>
+                  <div class="progress-track"><div id="hmMornCan1" class="progress-fill" style="background:#f59e0b; width:0%;"></div></div>
+                </div>
+                <div>
+                  <div class="text-2xs muted">Can 2 (25L)</div>
+                  <div class="progress-track"><div id="hmMornCan2" class="progress-fill" style="background:#d97706; width:0%;"></div></div>
+                </div>
+              </div>
+              <div class="row-between text-2xs mt-2">
+                <span>Gaon: <strong id="hmMornColl">0L</strong></span>
+                <span>Sold: <strong id="hmMornSold">0L</strong></span>
+                <span>Left: <strong id="hmMornLeft">0L</strong></span>
+              </div>
+            </div>
+
+            <div style="background:var(--emerald-soft); border:1px solid var(--emerald-light); border-radius:13px; padding:10px;">
+              <div class="row-between text-xs font-extrabold text-emerald">
+                <span>Evening (50L)</span>
+                <span id="hmEveRatio">0 / 50 L</span>
+              </div>
+              <div class="grid-2 mt-2" style="gap:5px;">
+                <div>
+                  <div class="text-2xs muted">Can 1 (25L)</div>
+                  <div class="progress-track"><div id="hmEveCan1" class="progress-fill" style="background:#10b981; width:0%;"></div></div>
+                </div>
+                <div>
+                  <div class="text-2xs muted">Can 2 (25L)</div>
+                  <div class="progress-track"><div id="hmEveCan2" class="progress-fill" style="background:#059669; width:0%;"></div></div>
+                </div>
+              </div>
+              <div class="row-between text-2xs mt-2">
+                <span>Gaon: <strong id="hmEveColl">0L</strong></span>
+                <span>Sold: <strong id="hmEveSold">0L</strong></span>
+                <span>Left: <strong id="hmEveLeft">0L</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 7-Day Trend Bar Chart -->
+        <div class="card">
+          <div class="row-between mb-2">
+            <div>
+              <div class="text-sm font-extrabold">7-Day Performance Trend</div>
+              <div class="text-xs muted" id="chartTooltip">Tap any bar to inspect details</div>
+            </div>
+            <div class="seg-control" style="width:154px; padding:3px;">
+              <button id="chartModeLit" class="seg-btn active" style="min-height:28px; font-size:10px;" onclick="setChartMode('liters')">Liters</button>
+              <button id="chartModeProf" class="seg-btn" style="min-height:28px; font-size:10px;" onclick="setChartMode('profit')">Profit ₹</button>
+            </div>
+          </div>
+          <div id="sevenDayChart" class="chart-bars"></div>
+        </div>
+
+        <!-- Quick Action Grid -->
+        <div class="card">
+          <div class="text-2xs font-extrabold muted mb-2" style="text-transform:uppercase; letter-spacing:0.5px;">Quick Actions</div>
+          <div class="grid-4">
+            <button class="btn btn-emerald-soft" style="flex-direction:column; padding:10px 4px; font-size:10px;" onclick="openWalkinModal()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              <span>Walk-in Sale</span>
+            </button>
+            <button class="btn btn-blue-soft" style="flex-direction:column; padding:10px 4px; font-size:10px;" onclick="switchTab('hisab'); setHisabSub('customers');">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4 4 0 0 0 0-8"/></svg>
+              <span>Record Pay</span>
+            </button>
+            <button class="btn btn-rose-soft" style="flex-direction:column; padding:10px 4px; font-size:10px;" onclick="switchTab('hisab'); setHisabSub('expenses');">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              <span>Add Kharcha</span>
+            </button>
+            <button class="btn btn-gold-soft" style="flex-direction:column; padding:10px 4px; font-size:10px;" onclick="openModal('waAlertModal')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>WA Alert</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: DELIVERY ==================== -->
+      <section id="tab-delivery" class="tab-view hidden">
+        <div class="card">
+          <div class="row-between mb-2">
+            <div>
+              <div class="text-base font-extrabold">City Milk Delivery</div>
+              <div class="text-xs muted">Route Order, 2-Day Trial &amp; Flexible +Extra</div>
+            </div>
+            <div class="row" style="gap:6px;">
+              <button id="routeEditBtn" class="btn btn-sm btn-ghost" onclick="toggleRouteEditMode()">Route</button>
+              <button class="btn btn-sm btn-primary" onclick="openCustomerModal()">+ Customer</button>
+            </div>
+          </div>
+
+          <div class="date-nav mb-2">
+            <button class="btn-icon" onclick="shiftActiveDate(-1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <input type="date" id="delivDate" onchange="syncActiveDate(this.value)" />
+            <button class="btn btn-xs btn-ghost" onclick="syncActiveDate(getTodayStr())">Today</button>
+            <button class="btn-icon" onclick="shiftActiveDate(1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></button>
+          </div>
+
+          <div class="seg-control mb-2">
+            <button id="delivMornBtn" class="seg-btn active" onclick="setDelivShift('morning')">Morning (6 AM)</button>
+            <button id="delivEveBtn" class="seg-btn" onclick="setDelivShift('evening')">Evening (5 PM)</button>
+          </div>
+
+          <div style="background:linear-gradient(135deg,#064e3b,#047857); color:#fff; border-radius:14px; padding:12px; margin-bottom:10px;">
+            <div class="row-between text-xs">
+              <span>Gaon Collected: <strong id="dlvCollL" style="color:#fde68a;">0 L</strong></span>
+              <span>Remaining: <strong id="dlvRemL" style="color:#6ee7b7; font-size:14px;">0 L</strong></span>
+            </div>
+            <div class="row-wrap mt-2" style="font-size:11px; color:#d1fae5; gap:10px;">
+              <span>Sold: <strong id="dlvSoldL">0L</strong></span>
+              <span>Trial Free: <strong id="dlvTrialL">0L</strong></span>
+              <span>Walk-in: <strong id="dlvCashL">0L</strong></span>
+            </div>
+            <div class="grid-2 mt-2" style="gap:6px;">
+              <button class="btn btn-sm" style="background:#fbbf24; color:#064e3b; font-weight:800;" onclick="markAllRemainingDelivered()">Mark All Pending Delivered</button>
+              <button class="btn btn-sm" style="background:rgba(255,255,255,0.16); color:#fff;" onclick="openWalkinModal()">+ Walk-in Cash Sale</button>
+            </div>
+          </div>
+
+          <input type="text" id="delivSearch" class="input mb-2" placeholder="Search name, C-01, colony or house..." oninput="renderDeliveryTab()" />
+          <div id="colonyChips" class="chips-scroll"></div>
+        </div>
+
+        <div id="deliveryList"></div>
+      </section>
+
+      <!-- ==================== TAB 3: GAON (COLLECTION) ==================== -->
+      <section id="tab-gaon" class="tab-view hidden">
+        <div class="card">
+          <div class="row-between mb-2">
+            <div>
+              <div class="text-base font-extrabold">Gaon Milk Collection</div>
+              <div class="text-xs muted">Pure Cow Milk @ ₹35/L + Lactometer CLR Audit</div>
+            </div>
+            <button class="btn btn-sm btn-gold" onclick="openFarmerModal()">+ Kisaan</button>
+          </div>
+
+          <div class="date-nav mb-2">
+            <button class="btn-icon" onclick="shiftActiveDate(-1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <input type="date" id="gaonDate" onchange="syncActiveDate(this.value)" />
+            <button class="btn btn-xs btn-ghost" onclick="syncActiveDate(getTodayStr())">Today</button>
+            <button class="btn-icon" onclick="shiftActiveDate(1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></button>
+          </div>
+
+          <div class="seg-control mb-2">
+            <button id="gaonMornBtn" class="seg-btn active-gold" onclick="setGaonShift('morning')">Morning (5 AM)</button>
+            <button id="gaonEveBtn" class="seg-btn" onclick="setGaonShift('evening')">Evening (5 PM)</button>
+          </div>
+
+          <div style="background:linear-gradient(135deg,#78350f,#b45309); color:#fff; border-radius:14px; padding:12px;">
+            <div class="row-between text-xs">
+              <span>Collected: <strong id="gaonTotalL" style="color:#fde68a; font-size:15px;">0 L</strong> / 50 L</span>
+              <span>Avg Purity: <strong id="gaonAvgClr" style="color:#6ee7b7;">— CLR</strong></span>
+            </div>
+            <div class="progress-track mt-2" style="background:rgba(255,255,255,0.2);">
+              <div id="gaonBar" class="progress-fill" style="background:#fbbf24; width:0%;"></div>
+            </div>
+            <div class="text-2xs mt-2" style="color:#fef3c7;">
+              <strong>28–30+ CLR:</strong> Pure Green • <strong>27–27.9:</strong> Borderline Amber • <strong>&lt;27 CLR:</strong> Water Alert / Reject
+            </div>
+          </div>
+        </div>
+
+        <div id="farmerList"></div>
+      </section>
+
+      <!-- ==================== TAB 4: HISAB (BILLS, EDITABLE PAY HISTORY, KHARCHA) ==================== -->
+      <section id="tab-hisab" class="tab-view hidden">
+        <div class="subtabs-4">
+          <button id="hisabBtn-customers" class="subtab-btn active" onclick="setHisabSub('customers')">Customers</button>
+          <button id="hisabBtn-farmers" class="subtab-btn" onclick="setHisabSub('farmers')">Kisaan</button>
+          <button id="hisabBtn-history" class="subtab-btn" onclick="setHisabSub('history')">Pay History</button>
+          <button id="hisabBtn-expenses" class="subtab-btn" onclick="setHisabSub('expenses')">Kharcha</button>
+        </div>
+
+        <!-- Customers Billing -->
+        <div id="hisabView-customers">
+          <div class="card">
+            <div class="row-between mb-2">
+              <div>
+                <div class="text-sm font-extrabold">Customer Monthly Bills</div>
+                <div class="text-xs muted">1st–5th Collection Cycle</div>
+              </div>
+              <input type="month" id="hisabCustMonth" class="input" style="width:136px; min-height:34px; font-size:12px;" onchange="syncActiveMonth(this.value)" />
+            </div>
+            <div id="hisabCustTotals" class="grid-3 mb-2" style="background:var(--surface-alt); padding:9px; border-radius:12px; border:1px solid var(--border); text-align:center;"></div>
+            <input type="text" id="hisabCustSearch" class="input" style="min-height:36px; font-size:12px;" placeholder="Search customer..." oninput="renderHisabCustomers()" />
+          </div>
+          <div id="hisabCustList"></div>
+        </div>
+
+        <!-- Kisaan Payouts -->
+        <div id="hisabView-farmers" class="hidden">
+          <div class="card">
+            <div class="row-between mb-2">
+              <div>
+                <div class="text-sm font-extrabold">Kisaan Monthly Payouts</div>
+                <div class="text-xs muted">7th–10th Settlement Cycle</div>
+              </div>
+              <input type="month" id="hisabFarmMonth" class="input" style="width:136px; min-height:34px; font-size:12px;" onchange="syncActiveMonth(this.value)" />
+            </div>
+            <div id="hisabFarmTotals" class="grid-3" style="background:var(--surface-alt); padding:9px; border-radius:12px; border:1px solid var(--border); text-align:center;"></div>
+          </div>
+          <div id="hisabFarmList"></div>
+        </div>
+
+        <!-- Editable Payment History -->
+        <div id="hisabView-history" class="hidden">
+          <div class="card">
+            <div class="row-between mb-2">
+              <div>
+                <div class="text-sm font-extrabold">Payment History &amp; Cashbook</div>
+                <div class="text-xs muted">Edit or delete any entry (e.g. ₹500 → ₹50)</div>
+              </div>
+            </div>
+            <div class="grid-2 mb-2">
+              <div><label class="label">From Date</label><input type="date" id="histFrom" class="input" style="min-height:34px; font-size:12px;" onchange="renderPaymentHistory()" /></div>
+              <div><label class="label">To Date</label><input type="date" id="histTo" class="input" style="min-height:34px; font-size:12px;" onchange="renderPaymentHistory()" /></div>
+            </div>
+            <div class="grid-2 mb-2">
+              <select id="histTypeFilter" class="select" style="min-height:34px; font-size:12px;" onchange="renderPaymentHistory()">
+                <option value="ALL">All Types</option>
+                <option value="receipt">Customer Receipt</option>
+                <option value="payout">Kisaan Payout</option>
+                <option value="advance">Kisaan Advance</option>
+                <option value="walkin">Walk-in Cash</option>
+              </select>
+              <select id="histModeFilter" class="select" style="min-height:34px; font-size:12px;" onchange="renderPaymentHistory()">
+                <option value="ALL">All Modes</option>
+                <option value="UPI">UPI</option>
+                <option value="Cash">Cash</option>
+                <option value="Bank">Bank</option>
+              </select>
+            </div>
+            <input type="text" id="histSearch" class="input mb-2" style="min-height:34px; font-size:12px;" placeholder="Search party name or note..." oninput="renderPaymentHistory()" />
+
+            <div class="grid-3" style="background:var(--surface-alt); padding:10px; border-radius:12px; border:1px solid var(--border); text-align:center;">
+              <div><div class="text-2xs muted">Total Inflow</div><div class="text-sm font-extrabold text-emerald" id="histSumIn">₹0</div></div>
+              <div><div class="text-2xs muted">Total Outflow</div><div class="text-sm font-extrabold text-gold" id="histSumOut">₹0</div></div>
+              <div><div class="text-2xs muted">Net Cash</div><div class="text-sm font-extrabold" id="histSumNet">₹0</div></div>
+            </div>
+          </div>
+          <div id="paymentHistoryList"></div>
+        </div>
+
+        <!-- Kharcha (Editable Expenses & Launch Budget) -->
+        <div id="hisabView-expenses" class="hidden">
+          <div class="card">
+            <div class="row-between mb-1">
+              <div class="text-sm font-extrabold">₹15,000 Launch Budget Tracker</div>
+              <span id="launchStatusBadge" class="badge badge-emerald">Buffer Left</span>
+            </div>
+            <div class="row-between text-xs muted mb-2">
+              <span>Used (CapEx + Month 1 Toto): <strong id="launchUsedAmt" style="color:var(--text);">₹0</strong></span>
+              <span>Cap: <strong id="launchCapLbl">₹15,000</strong></span>
+            </div>
+            <div class="progress-track">
+              <div id="launchProgressBar" class="progress-fill" style="background:var(--emerald); width:0%;"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="row-between mb-2">
+              <div class="text-sm font-extrabold">Business Expenses</div>
+              <button class="btn btn-sm btn-primary" onclick="openExpenseModal()">+ Add Expense</button>
+            </div>
+            <div class="chips-scroll mb-3">
+              <button class="chip" onclick="quickAddExpense('Operating','Toto Rent',8000,'Monthly E-Rickshaw Rent')">+ Toto ₹8,000</button>
+              <button class="chip" onclick="quickAddExpense('Operating','Toto Charging',50,'Daily Battery Charge')">+ Charge ₹50</button>
+              <button class="chip" onclick="quickAddExpense('Operating','Ice / Chilling',40,'Milk Chilling Ice')">+ Ice ₹40</button>
+              <button class="chip" onclick="quickAddExpense('Operating','Canister Wash',30,'Canister Cleaning')">+ Wash ₹30</button>
+            </div>
+            <div class="row-between mb-2">
+              <span class="text-xs font-bold muted">Filter Month:</span>
+              <input type="month" id="expMonthFilter" class="input" style="width:136px; min-height:32px; font-size:12px;" onchange="renderExpensesTab()" />
+            </div>
+            <div id="expensesList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: STUDIO ==================== -->
+      <section id="tab-studio" class="tab-view hidden">
+        <div class="subtabs-4">
+          <button id="studioBtn-qr" class="subtab-btn active" onclick="setStudioSub('qr')">QR &amp; Setup</button>
+          <button id="studioBtn-templates" class="subtab-btn" onclick="setStudioSub('templates')">Templates</button>
+          <button id="studioBtn-export" class="subtab-btn" onclick="setStudioSub('export')">CSV Studio</button>
+          <button id="studioBtn-vault" class="subtab-btn" onclick="setStudioSub('vault')">Data Vault</button>
+        </div>
+
+        <!-- Studio 1: QR & Business Setup -->
+        <div id="studioView-qr">
+          <div class="card">
+            <div class="row-between mb-2">
+              <div>
+                <div class="text-sm font-extrabold">Dark Mode Theme</div>
+                <div class="text-xs muted">Obsidian-emerald night display</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="darkModeToggle" onchange="toggleDarkMode(this.checked)" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="text-base font-extrabold">My Payment QR Hub</div>
+            <div class="text-xs muted mb-3">Upload PhonePe / GPay / Paytm QR image. Used in Header QR &amp; HD Bill Receipts.</div>
+
+            <div style="border:2px dashed var(--border-strong); border-radius:16px; padding:16px; text-align:center; background:var(--surface-alt);">
+              <div id="qrPreviewBox" style="width:176px; height:176px; margin:0 auto 12px; background:#fff; border:1px solid var(--border); border-radius:14px; display:flex; align-items:center; justify-content:center; overflow:hidden; padding:8px;">
+                <span class="text-xs muted">No QR Uploaded Yet</span>
+              </div>
+              <div class="row" style="justify-content:center;">
+                <label class="btn btn-primary" style="cursor:pointer;">
+                  <span>Upload QR Image</span>
+                  <input type="file" accept="image/*" style="display:none;" onchange="handleQrUpload(event)" />
+                </label>
+                <button id="removeQrBtn" class="btn btn-rose-soft hidden" onclick="removeQrImage()">Remove</button>
+              </div>
+            </div>
+
+            <button class="btn btn-emerald-soft w-full mt-3" onclick="previewSampleBillCard()">Preview HD Bill + QR Receipt Card</button>
+
+            <div class="mt-3">
+              <div class="grid-2 mb-2">
+                <div><label class="label">Dairy Name</label><input type="text" id="setDairyName" class="input" onchange="saveSettings()" /></div>
+                <div><label class="label">Owner Name</label><input type="text" id="setOwnerName" class="input" onchange="saveSettings()" /></div>
+              </div>
+              <div class="grid-2 mb-2">
+                <div><label class="label">Owner Phone</label><input type="tel" id="setOwnerPhone" class="input" onchange="saveSettings()" /></div>
+                <div><label class="label">UPI ID</label><input type="text" id="setUpiId" class="input" placeholder="98350XXXXX@ybl" onchange="saveSettings()" /></div>
+              </div>
+              <div class="grid-2 mb-2">
+                <div><label class="label">Buy Rate (₹/L)</label><input type="number" id="setBuyRate" class="input" onchange="saveSettings()" /></div>
+                <div><label class="label">Sell Rate (₹/L)</label><input type="number" id="setSellRate" class="input" onchange="saveSettings()" /></div>
+              </div>
+              <div class="grid-2">
+                <div><label class="label">Monthly Toto Rent (₹)</label><input type="number" id="setTotoRent" class="input" onchange="saveSettings()" /></div>
+                <div><label class="label">Launch Budget (₹)</label><input type="number" id="setLaunchBudget" class="input" onchange="saveSettings()" /></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Studio 2: 12+ WhatsApp Templates -->
+        <div id="studioView-templates" class="hidden">
+          <div class="card">
+            <div class="text-base font-extrabold">12+ WhatsApp Templates</div>
+            <div class="text-xs muted mb-2">Pick any Customer or Kisaan to auto-fill live Liters, Bill, Due &amp; UPI.</div>
+            <select id="tplPartySelect" class="select" onchange="renderTemplatesTab()"></select>
+          </div>
+          <div id="templatesList"></div>
+        </div>
+
+        <!-- Studio 3: 8-Format CSV Export Studio -->
+        <div id="studioView-export" class="hidden">
+          <div class="card">
+            <div class="text-base font-extrabold">8-Format CSV Export Studio</div>
+            <div class="text-xs muted mb-3">Excel &amp; Google Sheets ready (UTF-8 BOM with ₹ symbol support).</div>
+
+            <div class="seg-control mb-2">
+              <button id="expRangeMonthBtn" class="seg-btn active" onclick="setExportRangeMode('month')">Current Month</button>
+              <button id="expRangeCustomBtn" class="seg-btn" onclick="setExportRangeMode('custom')">Custom Date Range</button>
+            </div>
+            <div id="expMonthWrap"><input type="month" id="csvMonth" class="input" /></div>
+            <div id="expCustomWrap" class="grid-2 hidden">
+              <div><label class="label">From</label><input type="date" id="csvFrom" class="input" /></div>
+              <div><label class="label">To</label><input type="date" id="csvTo" class="input" /></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card" style="margin-bottom:0;">
+              <div class="text-xs font-extrabold text-emerald">1. Attendance Matrix</div>
+              <div class="text-2xs muted mt-1">Customers × Date M/E grid + Monthly Totals.</div>
+              <button class="btn btn-xs btn-emerald-soft w-full mt-2" onclick="exportCsv('attendance')">Download CSV</button>
+            </div>
+            <div class="card" style="margin-bottom:0;">
+              <div class="text-xs font-extrabold text-emerald">2. Customer Directory</div>
+              <div class="text-2xs muted mt-1">Route Order, Colony, House, Mobile, Qtys &amp; Trial.</div>
+              <button class="btn btn-xs btn-emerald-soft w-full mt-2" onclick="exportCsv('customers')">Download CSV</button>
+            </div>
+            <div class="card" style="margin-bottom:0;">
+              <div class="text-xs font-extrabold text-emerald">3. Customer Bills &amp; Dues</div>
+              <div class="text-2xs muted mt-1">Regular, Extra, Trial Void, Bill, Paid &amp; Due.</div>
+              <button class="btn btn-xs btn-emerald-soft w-full mt-2" onclick="exportCsv('customer_bills')">Download CSV</button>
+            </div>
+            <div class="card" style="margin-bottom:0;">
+              <div class="text-xs font-extrabold text-gold">4. Kisaan Daily &amp; CLR</div>
+              <div class="text-2xs muted mt-1">Date, Shift, Farmer, Liters, CLR &amp; Purity.</div>
+              <button class="btn btn-xs btn-gold-soft w-full mt-2" onclick="exportCsv('kisaan_daily')">Download CSV</button>
+            </div>
+            <div class="card" style="margin-bottom:0;">
+              <div class="text-xs font-extrabold text-gold">5. Kisaan Payouts</div>
+              <div class="text-2xs muted mt-1">Collected L, Avg CLR, Gross, Adv, Net &amp; UPI.</div>
+              <button class="btn btn-xs btn-gold-soft w-full mt-2" onclick="exportCsv('kisaan_payouts')">Download CSV</button>
+            </div>
+            <div class="card" style="margin-bottom:0;">
+              <div class="text-xs font-extrabold text-blue">6. Payment Cashbook</div>
+              <div class="text-2xs muted mt-1">All Receipts, Payouts, Advances, Edited &amp; Running Bal.</div>
+              <button class="btn btn-xs btn-blue-soft w-full mt-2" onclick="exportCsv('payments')">Download CSV</button>
+            </div>
+            <div class="card" style="margin-bottom:0;">
+              <div class="text-xs font-extrabold text-rose">7. Expenses &amp; Launch</div>
+              <div class="text-2xs muted mt-1">Launch CapEx + Monthly OpEx with Mode &amp; Notes.</div>
+              <button class="btn btn-xs btn-rose-soft w-full mt-2" onclick="exportCsv('expenses')">Download CSV</button>
+            </div>
+            <div class="card" style="margin-bottom:0;">
+              <div class="text-xs font-extrabold">8. Daily Recon &amp; P&amp;L</div>
+              <div class="text-2xs muted mt-1">Collected vs Sold vs Walk-in, Variance &amp; Margin.</div>
+              <button class="btn btn-xs btn-ghost w-full mt-2" onclick="exportCsv('reconciliation')">Download CSV</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Studio 4: Data Vault & GitHub Pages PWA Guide -->
+        <div id="studioView-vault" class="hidden">
+          <div class="card">
+            <div class="row-between mb-2">
+              <div>
+                <div class="text-base font-extrabold">Zero-Loss Data Vault</div>
+                <div class="text-xs muted">Storage Used: <strong id="vaultKb">0 KB</strong> / 5,120 KB</div>
+              </div>
+              <span id="backupAgeBadge" class="badge badge-gold">Backup Needed</span>
+            </div>
+            <div class="progress-track mb-2"><div id="vaultBar" class="progress-fill" style="background:var(--emerald); width:2%;"></div></div>
+            <div class="text-xs muted mb-3">Last Backup: <strong id="lastBackupText">Never</strong></div>
+
+            <div class="grid-2">
+              <button class="btn btn-primary" onclick="downloadJsonBackup()">Download JSON Backup</button>
+              <label class="btn btn-ghost" style="cursor:pointer;">
+                <span>Restore JSON</span>
+                <input type="file" accept=".json" style="display:none;" onchange="restoreJsonBackup(event)" />
+              </label>
+            </div>
+            <button class="btn btn-rose-soft w-full mt-3" onclick="openModal('clearDemoModal')">Reset / Clear All Data</button>
+          </div>
+
+          <div class="card" style="border-left:4px solid var(--emerald);">
+            <div class="text-sm font-extrabold text-emerald">Install as Android App (GitHub Pages)</div>
+            <div class="text-xs muted mt-1" style="line-height:1.55;">
+              1. Create a free repository on <strong>GitHub.com</strong> and upload this single <code>index.html</code> file.<br/>
+              2. Go to <strong>Settings → Pages → Branch: main</strong> and click Save to get your free <code>https://...github.io</code> link.<br/>
+              3. Open that link in <strong>Android Chrome → ⋮ Menu → Add to Home screen → Install</strong>. It will open 100% full-screen like a native app with zero browser bars!
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==================== STICKY BOTTOM NAVIGATION ==================== -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+        <div class="nav-pill"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-btn" data-tab="delivery" onclick="switchTab('delivery')">
+        <div class="nav-pill"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <span>Delivery</span>
+      </button>
+      <button class="nav-btn" data-tab="gaon" onclick="switchTab('gaon')">
+        <div class="nav-pill"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div>
+        <span>Gaon</span>
+      </button>
+      <button class="nav-btn" data-tab="hisab" onclick="switchTab('hisab')">
+        <div class="nav-pill"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4 4 0 0 0 0-8"/></svg></div>
+        <span>Hisab</span>
+      </button>
+      <button class="nav-btn" data-tab="studio" onclick="switchTab('studio')">
+        <div class="nav-pill"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+        <span>Studio</span>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<!-- ==================== MODALS & BOTTOM SHEETS ==================== -->
+
+<!-- 1. FLEXIBLE "+ EXTRA" MILK BOTTOM SHEET -->
+<div id="extraMilkModal" class="modal-backdrop hidden" onclick="backdropClose(event,'extraMilkModal')">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div class="modal-header">
+      <div>
+        <div class="text-sm font-extrabold" id="extraModalTitle">+ Extra Milk</div>
+        <div class="text-xs muted" id="extraModalSub"></div>
+      </div>
+      <button class="btn-icon" onclick="closeModal('extraMilkModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="extraCustId" />
+      <label class="label">Quick Preset Quantities</label>
+      <div class="grid-4 mb-3">
+        <button type="button" class="btn btn-sm btn-gold-soft" onclick="setExtraPreset(0.25)">0.25 L</button>
+        <button type="button" class="btn btn-sm btn-gold-soft" onclick="setExtraPreset(0.5)">0.5 L</button>
+        <button type="button" class="btn btn-sm btn-gold-soft" onclick="setExtraPreset(0.75)">0.75 L</button>
+        <button type="button" class="btn btn-sm btn-gold-soft" onclick="setExtraPreset(1)">1.0 L</button>
+        <button type="button" class="btn btn-sm btn-gold-soft" onclick="setExtraPreset(1.5)">1.5 L</button>
+        <button type="button" class="btn btn-sm btn-gold-soft" onclick="setExtraPreset(2)">2.0 L</button>
+        <button type="button" class="btn btn-sm btn-gold-soft" onclick="setExtraPreset(3)">3.0 L</button>
+        <button type="button" class="btn btn-sm btn-gold-soft" onclick="setExtraPreset(5)">5.0 L</button>
+      </div>
+      <div class="grid-2 mb-3">
+        <div><label class="label">Custom Qty (Liters)</label><input type="number" id="extraQtyInput" class="input" step="0.05" min="0" placeholder="e.g. 1.25" /></div>
+        <div><label class="label">Rate Override (₹/L)</label><input type="number" id="extraRateInput" class="input" step="1" min="1" /></div>
+      </div>
+      <label class="label">Delivery Mode</label>
+      <div class="seg-control mb-3">
+        <button type="button" id="extraModeAddBtn" class="seg-btn active" onclick="setExtraMode('add')">Add to Regular Qty</button>
+        <button type="button" id="extraModeOnlyBtn" class="seg-btn" onclick="setExtraMode('only')">Extra Only (Replace)</button>
+      </div>
+      <div class="mb-3"><label class="label">Note (Optional)</label><input type="text" id="extraNoteInput" class="input" placeholder="e.g. Puja / Guest / Festival" /></div>
+      <div class="grid-2">
+        <button type="button" class="btn btn-rose-soft" onclick="clearExtraMilk()">Clear Extra</button>
+        <button type="button" class="btn btn-primary" onclick="saveExtraMilk()">Save Extra Milk</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. RECORD / EDIT PAYMENT BOTTOM SHEET -->
+<div id="paymentModal" class="modal-backdrop hidden" onclick="backdropClose(event,'paymentModal')">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div class="modal-header">
+      <div>
+        <div class="text-sm font-extrabold" id="payModalTitle">Record Payment</div>
+        <div class="text-xs muted" id="payModalSub"></div>
+      </div>
+      <button class="btn-icon" onclick="closeModal('paymentModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <form onsubmit="submitPayment(event)">
+        <input type="hidden" id="editPayId" />
+        <input type="hidden" id="payPartyType" />
+        <input type="hidden" id="payPartyId" />
+        <input type="hidden" id="payOldAmt" />
+
+        <!-- Live Edit Preview Box (Shown only when editing an existing payment) -->
+        <div id="payEditPreview" class="hidden mb-3" style="background:var(--blue-soft); border:1px solid var(--blue-light); border-radius:12px; padding:10px 12px;">
+          <div class="text-2xs font-extrabold text-blue" style="text-transform:uppercase;">Live Balance Recalculation</div>
+          <div class="text-sm font-extrabold mt-1" id="payEditPreviewText">Old Amount: ₹500 → New Amount: ₹50</div>
+          <div class="text-2xs muted mt-1">Party dues &amp; Dashboard KPIs update automatically on save.</div>
+        </div>
+
+        <div class="grid-2 mb-2">
+          <div><label class="label">Amount (₹) *</label><input type="number" id="payAmt" class="input" min="1" step="any" required oninput="updatePayEditPreview()" /></div>
+          <div><label class="label">Date *</label><input type="date" id="payDate" class="input" required /></div>
+        </div>
+        <div class="grid-2 mb-2">
+          <div>
+            <label class="label">Mode</label>
+            <select id="payMode" class="select">
+              <option value="UPI">UPI</option>
+              <option value="Cash">Cash</option>
+              <option value="Bank">Bank</option>
+            </select>
+          </div>
+          <div>
+            <label class="label">Transaction Type</label>
+            <select id="payKind" class="select">
+              <option value="receipt">Customer Receipt</option>
+              <option value="payout">Kisaan Payout</option>
+              <option value="advance">Kisaan Advance</option>
+              <option value="walkin">Walk-in Cash</option>
+            </select>
+          </div>
+        </div>
+        <div class="mb-3"><label class="label">Reference / Note</label><input type="text" id="payNote" class="input" placeholder="e.g. Monthly Bill / UPI Ref" /></div>
+        <button type="submit" id="paySubmitBtn" class="btn btn-primary w-full">Confirm &amp; Save Payment</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- 3. ADD / EDIT EXPENSE BOTTOM SHEET -->
+<div id="expenseModal" class="modal-backdrop hidden" onclick="backdropClose(event,'expenseModal')">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div class="modal-header">
+      <div class="text-sm font-extrabold" id="expModalTitle">Add Expense</div>
+      <button class="btn-icon" onclick="closeModal('expenseModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <form onsubmit="saveExpense(event)">
+        <input type="hidden" id="editExpId" />
+        <div class="grid-2 mb-2">
+          <div><label class="label">Date *</label><input type="date" id="expDate" class="input" required /></div>
+          <div>
+            <label class="label">Bucket</label>
+            <select id="expBucket" class="select">
+              <option value="Operating">Monthly OpEx</option>
+              <option value="Launch CapEx">Launch Budget (₹15k)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2 mb-2">
+          <div>
+            <label class="label">Category</label>
+            <select id="expCat" class="select">
+              <option value="Toto Rent">Toto Rent</option>
+              <option value="Toto Charging">Toto Charging</option>
+              <option value="Ice / Chilling">Ice / Chilling</option>
+              <option value="Canister / Tools">Canister / Tools</option>
+              <option value="Maintenance">Maintenance</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div><label class="label">Amount (₹) *</label><input type="number" id="expAmt" class="input" min="1" step="any" required /></div>
+        </div>
+        <div class="grid-2 mb-3">
+          <div>
+            <label class="label">Mode</label>
+            <select id="expMode" class="select"><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Bank">Bank</option></select>
+          </div>
+          <div><label class="label">Description</label><input type="text" id="expDesc" class="input" placeholder="Short note..." /></div>
+        </div>
+        <button type="submit" class="btn btn-primary w-full">Save Expense</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- 4. CUSTOMER CRUD MODAL -->
+<div id="customerModal" class="modal-backdrop hidden" onclick="backdropClose(event,'customerModal')">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div class="modal-header">
+      <div class="text-sm font-extrabold" id="custModalTitle">Add City Customer</div>
+      <button class="btn-icon" onclick="closeModal('customerModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <form onsubmit="saveCustomer(event)">
+        <input type="hidden" id="editCustId" />
+        <div class="grid-2 mb-2">
+          <div><label class="label">Colony *</label><input type="text" id="custColony" class="input" required placeholder="Satyendra Nagar" /></div>
+          <div><label class="label">House No. / Landmark *</label><input type="text" id="custHouse" class="input" required placeholder="A-12, Shiv Mandir" /></div>
+        </div>
+        <div class="grid-2 mb-2">
+          <div><label class="label">Customer Name *</label><input type="text" id="custName" class="input" required placeholder="Rajesh Singh" /></div>
+          <div><label class="label">Mobile (10-digit) *</label><input type="tel" id="custPhone" class="input" required pattern="[0-9]{10}" maxlength="10" placeholder="98350XXXXX" /></div>
+        </div>
+        <div class="grid-3 mb-2">
+          <div><label class="label">Morning (L)</label><input type="number" id="custMorn" class="input" step="0.25" min="0" value="1" /></div>
+          <div><label class="label">Evening (L)</label><input type="number" id="custEve" class="input" step="0.25" min="0" value="0.5" /></div>
+          <div><label class="label">Rate (₹/L)</label><input type="number" id="custRate" class="input" step="1" min="1" value="60" /></div>
+        </div>
+        <div class="grid-3 mb-3">
+          <div><label class="label">Route #</label><input type="number" id="custRoute" class="input" min="1" value="1" /></div>
+          <div>
+            <label class="label">2-Day Trial</label>
+            <select id="custTrial" class="select">
+              <option value="trial">Trial (2-Day Free)</option>
+              <option value="passed">Passed (Regular)</option>
+              <option value="cancelled">Cancelled (₹0)</option>
+            </select>
+          </div>
+          <div>
+            <label class="label">Status</label>
+            <select id="custPaused" class="select"><option value="false">Active</option><option value="true">Paused</option></select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary w-full">Save Customer</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- 5. FARMER CRUD MODAL -->
+<div id="farmerModal" class="modal-backdrop hidden" onclick="backdropClose(event,'farmerModal')">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div class="modal-header">
+      <div class="text-sm font-extrabold" id="farmModalTitle">Add Gaon Kisaan</div>
+      <button class="btn-icon" onclick="closeModal('farmerModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <form onsubmit="saveFarmer(event)">
+        <input type="hidden" id="editFarmId" />
+        <div class="grid-2 mb-2">
+          <div><label class="label">Village / Tola *</label><input type="text" id="farmVillage" class="input" required placeholder="Purab Tola" /></div>
+          <div><label class="label">Kisaan Name *</label><input type="text" id="farmName" class="input" required placeholder="Ramesh Yadav" /></div>
+        </div>
+        <div class="grid-2 mb-2">
+          <div><label class="label">Mobile (10-digit) *</label><input type="tel" id="farmPhone" class="input" required pattern="[0-9]{10}" maxlength="10" placeholder="98351XXXXX" /></div>
+          <div><label class="label">UPI ID (Optional)</label><input type="text" id="farmUpi" class="input" placeholder="ramesh@ybl" /></div>
+        </div>
+        <div class="grid-4 mb-3">
+          <div><label class="label">Cows</label><input type="number" id="farmCows" class="input" min="1" value="2" /></div>
+          <div><label class="label">Morn (L)</label><input type="number" id="farmMorn" class="input" step="0.5" min="0" value="15" /></div>
+          <div><label class="label">Eve (L)</label><input type="number" id="farmEve" class="input" step="0.5" min="0" value="15" /></div>
+          <div><label class="label">Rate ₹</label><input type="number" id="farmRate" class="input" step="1" min="1" value="35" /></div>
+        </div>
+        <button type="submit" class="btn btn-gold w-full">Save Kisaan</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- 6. INDIVIDUAL PASSBOOK MODAL (WITH DIRECT PAYMENT EDIT & DELETE) -->
+<div id="passbookModal" class="modal-backdrop hidden" onclick="backdropClose(event,'passbookModal')">
+  <div class="modal-sheet" style="max-width:640px;">
+    <div class="sheet-handle"></div>
+    <div class="modal-header">
+      <div>
+        <div class="text-sm font-extrabold" id="pbTitle">Passbook</div>
+        <div class="text-xs muted" id="pbSub"></div>
+      </div>
+      <button class="btn-icon" onclick="closeModal('passbookModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="chips-scroll mb-2">
+        <button id="pbPillMonth" class="chip active" onclick="setPbRangeMode('month')">This Month</button>
+        <button id="pbPillAll" class="chip" onclick="setPbRangeMode('all')">All Time</button>
+        <button id="pbPillCustom" class="chip" onclick="setPbRangeMode('custom')">Custom Range</button>
+      </div>
+      <div id="pbCustomWrap" class="grid-2 mb-2 hidden">
+        <input type="date" id="pbFromInput" class="input" onchange="renderPassbookBody()" />
+        <input type="date" id="pbToInput" class="input" onchange="renderPassbookBody()" />
+      </div>
+
+      <div id="pbSummaryGrid" class="grid-3 mb-3"></div>
+
+      <div class="seg-control mb-3">
+        <button id="pbTabMilk" class="seg-btn active" onclick="setPbInnerTab('milk')">Milk Log</button>
+        <button id="pbTabPays" class="seg-btn" onclick="setPbInnerTab('payments')">Payments (Edit/Del)</button>
+      </div>
+
+      <div id="pbMilkWrap" style="max-height:240px; overflow-y:auto; border:1px solid var(--border); border-radius:12px; margin-bottom:12px;"></div>
+      <div id="pbPaymentsWrap" class="hidden" style="max-height:260px; overflow-y:auto; margin-bottom:12px;"></div>
+
+      <div id="pbFooterActions" class="grid-3" style="gap:6px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 7. WALK-IN CASH SALE MODAL -->
+<div id="walkinModal" class="modal-backdrop hidden" onclick="backdropClose(event,'walkinModal')">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div class="modal-header">
+      <div class="text-sm font-extrabold">+ Walk-in Cash Sale</div>
+      <button class="btn-icon" onclick="closeModal('walkinModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <form onsubmit="saveWalkinSale(event)">
+        <div class="grid-2 mb-2">
+          <div><label class="label">Liters Sold *</label><input type="number" id="wiLiters" class="input" step="0.25" min="0.25" value="1" required /></div>
+          <div><label class="label">Rate (₹/L) *</label><input type="number" id="wiRate" class="input" step="1" min="1" value="60" required /></div>
+        </div>
+        <div class="grid-2 mb-3">
+          <div><label class="label">Mode</label><select id="wiMode" class="select"><option value="Cash">Cash</option><option value="UPI">UPI</option></select></div>
+          <div><label class="label">Buyer / Note</label><input type="text" id="wiNote" class="input" placeholder="e.g. Gate Walk-in" /></div>
+        </div>
+        <button type="submit" class="btn btn-primary w-full">Save Cash Sale</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- 8. QUICK WHATSAPP ALERT MODAL -->
+<div id="waAlertModal" class="modal-backdrop hidden" onclick="backdropClose(event,'waAlertModal')">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div class="modal-header">
+      <div class="text-sm font-extrabold">Quick WhatsApp Alert</div>
+      <button class="btn-icon" onclick="closeModal('waAlertModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="chips-scroll mb-2">
+        <button class="chip active" onclick="setQuickAlertMsg('Namaste! Aaj traffic ke kaaran pure Cow Milk delivery 15–20 min late pahuchegi. Asuvidha ke liye khed hai.')">Traffic Delay</button>
+        <button class="chip" onclick="setQuickAlertMsg('Namaste! Tez baarish ke kaaran aaj delivery thoda late hogi. Kripya pratiksha karein.')">Heavy Rain</button>
+        <button class="chip" onclick="setQuickAlertMsg('Suprabhat! Aaj ka pure Cow Milk 29 CLR Lactometer test pass karke aapke gate par pahunch raha hai.')">Purity Update</button>
+      </div>
+      <textarea id="quickAlertText" class="textarea mb-3" rows="4">Namaste! Aaj traffic ke kaaran pure Cow Milk delivery 15–20 min late pahuchegi. Asuvidha ke liye khed hai.</textarea>
+      <div class="grid-2">
+        <button class="btn btn-whatsapp" onclick="sendQuickAlertWa()">Open WhatsApp</button>
+        <button class="btn btn-ghost" onclick="copyText(document.getElementById('quickAlertText').value)">Copy Text</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 9. HD BILL + QR RECEIPT MODAL -->
+<div id="qrReceiptModal" class="modal-backdrop hidden" onclick="backdropClose(event,'qrReceiptModal')">
+  <div class="modal-sheet" style="max-width:440px;">
+    <div class="sheet-handle"></div>
+    <div class="modal-header">
+      <div class="text-sm font-extrabold">HD Bill + QR Receipt</div>
+      <button class="btn-icon" onclick="closeModal('qrReceiptModal')">✕</button>
+    </div>
+    <div class="modal-body" style="text-align:center;">
+      <img id="receiptPreviewImg" alt="HD Bill Receipt" style="width:100%; border-radius:14px; border:1px solid var(--border); margin-bottom:12px;" />
+      <div class="grid-2 mb-2">
+        <button class="btn btn-whatsapp" onclick="shareReceiptCard()">Share Receipt + Msg</button>
+        <button class="btn btn-emerald-soft" onclick="downloadReceiptPng()">Download PNG</button>
+      </div>
+      <button class="btn btn-sm btn-ghost w-full" onclick="sendReceiptTextOnly()">Send Text Only on WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<!-- 10. FULLSCREEN PAYMENT QR OVERLAY -->
+<div id="fullscreenQrModal" class="modal-backdrop hidden" onclick="backdropClose(event,'fullscreenQrModal')">
+  <div class="modal-sheet" style="max-width:360px; border-radius:24px;">
+    <div class="sheet-handle"></div>
+    <div class="modal-header">
+      <div class="text-sm font-extrabold text-emerald">SCAN &amp; PAY (UPI)</div>
+      <button class="btn-icon" onclick="closeModal('fullscreenQrModal')">✕</button>
+    </div>
+    <div class="modal-body" style="text-align:center;">
+      <div class="text-lg font-extrabold" id="fsQrName">Gaudhan Dairy Pro</div>
+      <div class="text-xs muted mb-3">100% Pure Cow Milk</div>
+      <div id="fsQrHolder" style="width:224px; height:224px; margin:0 auto 12px; border:3px solid var(--emerald-dark); border-radius:18px; padding:10px; display:flex; align-items:center; justify-content:center; background:#fff;"></div>
+      <div style="background:var(--emerald-soft); border:1px solid var(--emerald-light); border-radius:12px; padding:10px; margin-bottom:12px;">
+        <div class="text-2xs text-emerald font-bold">UPI ID</div>
+        <div class="text-sm font-extrabold" id="fsQrUpi">gaudhandairy@ybl</div>
+      </div>
+      <button class="btn btn-ghost w-full" onclick="closeModal('fullscreenQrModal'); switchTab('studio'); setStudioSub('qr');">Change / Upload QR</button>
+    </div>
+  </div>
+</div>
+
+<!-- 11. CLEAR DEMO DATA CONFIRM MODAL -->
+<div id="clearDemoModal" class="modal-backdrop hidden" onclick="backdropClose(event,'clearDemoModal')">
+  <div class="modal-sheet" style="max-width:400px;">
+    <div class="sheet-handle"></div>
+    <div class="modal-header">
+      <div class="text-sm font-extrabold text-rose">Clear Data &amp; Start Fresh?</div>
+      <button class="btn-icon" onclick="closeModal('clearDemoModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="text-xs muted" style="line-height:1.5; margin-top:0;">
+        This wipes all customers, farmers, deliveries, collections, payments, and expenses. Your uploaded QR code, UPI ID, rates, and dark mode preference are preserved!
+      </p>
+      <div class="grid-2 mt-3">
+        <button class="btn btn-ghost" onclick="closeModal('clearDemoModal')">Cancel</button>
+        <button class="btn btn-rose" onclick="clearDemoDataFresh()">Yes, Start Fresh</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST WITH 5-SECOND UNDO -->
+<div id="toast" class="toast">
+  <span id="toastMsg">Saved</span>
+  <button id="toastUndoBtn" class="toast-undo hidden" onclick="performUndo()">UNDO</button>
+</div>
+
+<!-- HIGH-DPI OFFSCREEN CANVAS -->
+<canvas id="receiptCanvas" width="840" height="1220" class="hidden"></canvas>
+
+<script>
+  // =========================================================================
+  // 1. DYNAMIC PWA MANIFEST + FULLSCREEN BRACKETS CONTROLLER
+  // =========================================================================
+  (function initPwaManifest() {
+    try {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#064e3b"/><circle cx="96" cy="96" r="56" fill="#fbbf24"/><text x="96" y="114" font-size="58" font-family="sans-serif" font-weight="bold" text-anchor="middle" fill="#064e3b">GD</text></svg>`;
+      const manifest = {
+        name: 'Gaudhan Dairy Pro',
+        short_name: 'Gaudhan Pro',
+        start_url: '.',
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: '#f4f7f5',
+        theme_color: '#064e3b',
+        icons: [{ src: 'data:image/svg+xml;base64,' + btoa(svg), sizes: '192x192', type: 'image/svg+xml' }]
+      };
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
+      document.head.appendChild(link);
+    } catch (e) {}
+  })();
+
+  function toggleFullScreen() {
+    const docEl = document.documentElement;
+    const isFs = document.fullscreenElement || document.webkitFullscreenElement;
+    if (!isFs) {
+      const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+      if (req) req.call(docEl).catch(() => showToast('Install via GitHub Pages for native fullscreen!'));
+    } else {
+      const ex = document.exitFullscreen || document.webkitExitFullscreen;
+      if (ex) ex.call(document).catch(() => {});
+    }
+  }
+
+  document.addEventListener('fullscreenchange', () => {
+    const isFs = !!document.fullscreenElement;
+    document.getElementById('fsIconExpand').classList.toggle('hidden', isFs);
+    document.getElementById('fsIconCompress').classList.toggle('hidden', !isFs);
+  });
+
+  // =========================================================================
+  // 2. HELPERS & SVG ICON SHORTCUTS
+  // =========================================================================
+  const R2 = v => Math.round((Number(v) || 0) * 100) / 100;
+  const INR = v => '₹' + Math.round(Number(v) || 0).toLocaleString('en-IN');
+
+  const ICON_EDIT = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`;
+  const ICON_TRASH = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`;
+  const ICON_BOOK = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`;
+  const ICON_WA = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`;
+  const ICON_PAY = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4 4 0 0 0 0-8"/></svg>`;
+
+  function getTodayStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function addDaysStr(baseStr, delta) {
+    const [y, m, d] = baseStr.split('-').map(Number);
+    const dt = new Date(y, m - 1, d + delta);
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  }
+
+  function monthStartEnd(monthStr) {
+    const [y, m] = monthStr.split('-').map(Number);
+    const lastDay = new Date(y, m, 0).getDate();
+    return { from: `${monthStr}-01`, to: `${monthStr}-${String(lastDay).padStart(2, '0')}`, days: lastDay };
+  }
+
+  function escHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+
+  function csvCell(v) {
+    const s = String(v === undefined || v === null ? '' : v);
+    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  }
+
+  // =========================================================================
+  // 3. STATE, 12 TEMPLATES & 10-DAY REALISTIC SAMPLE DATA
+  // =========================================================================
+  const STORAGE_KEY = 'gaudhan_dairy_pro_v4';
+  let undoSnapshot = null;
+  let undoTimer = null;
+
+  function getDefaultTemplates() {
+    return [
+      { id: 'T1', category: 'Sales', title: '1. Pre-Booking 2-Day Quality Guarantee Pitch', body: 'Namaste {name} ji! Hum {dairy} se seedha gaon ke farm ka 100% pure Cow Milk ₹60/L par aapke gate tak pahuncha rahe hain. Aapko advance kuch nahi dena hai—pehle 1-2 din doodh ubaal kar malai check karein, pasand na aaye toh mana kar dijiyega, hum un 1-2 din ke paise bhi nahi lenge!' },
+      { id: 'T2', category: 'Sales', title: '2. Pre-Launch Evening Confirmation', body: 'Namaste {name} ji ({colony})! {dairy} se kal subah 6:00–8:00 AM ke beech aapke gate par pure Cow Milk delivery shuru ho rahi hai. Kripya bartan taiyar rakhein. Dhanyawad!' },
+      { id: 'T3', category: 'Billing', title: '3. 1st–5th Monthly Bill + UPI Notice', body: 'Namaste {name} ji ({colony}),\n{dairy} ka {month} Pure Cow Milk Bill:\n• Kul Doodh: {liters} L\n• Total Bill: ₹{bill}\n• Paid: ₹{paid}\n• *Net Payable: ₹{due}*\n\nKripya 1–5 tarikh ke beech UPI ({upi}) par payment kar dein. Dhanyawad!' },
+      { id: 'T4', category: 'Billing', title: '4. Post-5th Gentle Payment Reminder', body: 'Namaste {name} ji, {dairy} se vinamra nivedan hai ki aapka ₹{due} milk bill pending hai. Gaon ke kisaanon ko 7 tarikh ko payment karni hoti hai, kripya aaj UPI ({upi}) par bhugtan kar dein.' },
+      { id: 'T5', category: 'Billing', title: '5. Payment Received Thank-You Receipt', body: 'Namaste {name} ji! {dairy} ko aapka payment mil gaya hai. Aapke bharose ke liye dhanyawad! Current balance due: ₹{due}.' },
+      { id: 'T6', category: 'Alert', title: '6. Lactometer Purity Assurance', body: 'Suprabhat {name} ji! Aaj gaon se aaya pure Cow Milk 29 CLR Lactometer test pass karke aapke gate par pahunch raha hai. 100% Shuddh, Bina Milawat!' },
+      { id: 'T7', category: 'Alert', title: '7. Toto Delay / Traffic Alert', body: 'Namaste {name} ji, {dairy} se suchna hai ki aaj traffic ke kaaran pure Cow Milk delivery 15–20 minute late pahuchegi. Asuvidha ke liye khed hai.' },
+      { id: 'T8', category: 'Alert', title: '8. Heavy Rain / Timing Change', body: 'Namaste {name} ji, tez baarish ke kaaran aaj {dairy} ki delivery timing mein thoda badlav hai. Doodh surakshit aapke gate tak pahuchega.' },
+      { id: 'T9', category: 'Sales', title: '9. Extra Milk / Festival Booking', body: 'Namaste {name} ji! Aane wale tyohar/puja ke liye agar aapko extra pure Cow Milk chahiye toh ek din pehle bata dein taki hum gaon se extra stock mangwa sakein.' },
+      { id: 'T10', category: 'Kisaan', title: '10. Kisaan Monthly Hisab Slip (7th–10th)', body: 'Ram Ram {name} ji ({colony}),\n{dairy} ({month}) Cow Milk Hisab:\n• Kul Doodh: {liters} L\n• Kul Rakam: ₹{bill}\n• Paid/Advance: ₹{paid}\n• *Net Payable: ₹{due}*\n7–10 tarikh ke beech bhugtan ho jayega.' },
+      { id: 'T11', category: 'Kisaan', title: '11. Kisaan Advance Confirmation', body: 'Ram Ram {name} ji! {dairy} se aapko aaj advance bhugtan de diya gaya hai. Yeh mahine ke ant ke hisab mein adjust ho jayega.' },
+      { id: 'T12', category: 'Kisaan', title: '12. Kisaan Low CLR (<27) Quality Warning', body: 'Ram Ram {name} ji, aaj aapke doodh ki Lactometer reading 27 CLR se kam aayi hai. Kripya bilkul shuddh doodh dein taki shehar ke grahakon ka bharosa bana rahe.' }
+    ];
+  }
+
+  function createDemoState() {
+    const today = getTodayStr();
+    const month = today.slice(0, 7);
+    const d9 = addDaysStr(today, -9);
+
+    const customers = [
+      { id: 'C-01', routeOrder: 1, colony: 'Satyendra Nagar', house: 'A-12, Shiv Mandir', name: 'Rajesh Singh', phone: '9835011223', morningQty: 1.5, eveningQty: 1.0, rate: 60, startDate: d9, trialStatus: 'passed', paused: false },
+      { id: 'C-02', routeOrder: 2, colony: 'Satyendra Nagar', house: 'B-04, Main Rd', name: 'Anil Sharma', phone: '9431244556', morningQty: 1.0, eveningQty: 0.5, rate: 60, startDate: d9, trialStatus: 'passed', paused: false },
+      { id: 'C-03', routeOrder: 3, colony: 'Satyendra Nagar', house: 'C-08, Near School', name: 'Sunita Devi', phone: '9934122334', morningQty: 1.0, eveningQty: 1.0, rate: 60, startDate: d9, trialStatus: 'passed', paused: false },
+      { id: 'C-04', routeOrder: 4, colony: 'Maharajganj Rd', house: 'D-19, Blue Gate', name: 'Manoj Verma', phone: '9123477889', morningQty: 1.0, eveningQty: 0.5, rate: 60, startDate: d9, trialStatus: 'passed', paused: false },
+      { id: 'C-05', routeOrder: 5, colony: 'Maharajganj Rd', house: 'E-07, Near Park', name: 'Prakash Tiwari', phone: '9934299001', morningQty: 1.0, eveningQty: 1.0, rate: 60, startDate: addDaysStr(today, -1), trialStatus: 'trial', paused: false },
+      { id: 'C-06', routeOrder: 6, colony: 'Maharajganj Rd', house: 'F-02, Corner House', name: 'Deepak Gupta', phone: '9835488990', morningQty: 1.0, eveningQty: 0, rate: 60, startDate: addDaysStr(today, -2), trialStatus: 'cancelled', paused: false }
+    ];
+
+    const farmers = [
+      { id: 'F-01', village: 'Purab Tola', name: 'Ramesh Yadav', phone: '9835110022', upi: 'ramesh@ybl', cows: 3, morningQty: 14, eveningQty: 14, rate: 35 },
+      { id: 'F-02', village: 'Paschim Tola', name: 'Suresh Singh', phone: '9431033445', upi: 'suresh@okaxis', cows: 2, morningQty: 12, eveningQty: 12, rate: 35 },
+      { id: 'F-03', village: 'Bazar Tola', name: 'Mahesh Pandit', phone: '9123566778', upi: 'mahesh@ybl', cows: 3, morningQty: 13, eveningQty: 12, rate: 35 },
+      { id: 'F-04', village: 'Dakshin Tola', name: 'Dinesh Kumar', phone: '9934055667', upi: '', cows: 2, morningQty: 11, eveningQty: 12, rate: 35 }
+    ];
+
+    const deliveries = {};
+    const collections = {};
+    for (let i = 9; i >= 0; i--) {
+      const dt = addDaysStr(today, -i);
+      deliveries[dt] = { morning: {}, evening: {} };
+      collections[dt] = { morning: {}, evening: {} };
+      customers.forEach(c => {
+        if (dt < c.startDate) return;
+        if (c.morningQty > 0) {
+          const ex = (i === 2 && c.id === 'C-01') ? 1.5 : 0;
+          deliveries[dt].morning[c.id] = { status: 'delivered', qty: c.morningQty, extra: ex, extraMode: 'add', rate: c.rate, note: ex ? 'Puja Guest' : '' };
+        }
+        if (c.eveningQty > 0 && i > 0) {
+          deliveries[dt].evening[c.id] = { status: 'delivered', qty: c.eveningQty, extra: 0, extraMode: 'add', rate: c.rate, note: '' };
+        }
+      });
+      farmers.forEach((f, idx) => {
+        collections[dt].morning[f.id] = { liters: f.morningQty, clr: idx === 1 ? 28.5 : 29.0, rejected: false };
+        if (i > 0) collections[dt].evening[f.id] = { liters: f.eveningQty, clr: 28.5, rejected: false };
+      });
+    }
+
+    const walkinSales = [
+      { id: 'WI-1', date: addDaysStr(today, -2), shift: 'morning', liters: 2.0, rate: 60, amount: 120, mode: 'Cash', note: 'Gate Walk-in' }
+    ];
+
+    const payments = [
+      { id: 'PAY-1', date: addDaysStr(today, -3), partyType: 'customer', partyId: 'C-01', partyName: 'Rajesh Singh', kind: 'receipt', amount: 500, mode: 'UPI', note: 'Part Payment', edited: false },
+      { id: 'PAY-2', date: addDaysStr(today, -2), partyType: 'farmer', partyId: 'F-01', partyName: 'Ramesh Yadav', kind: 'advance', amount: 1000, mode: 'Cash', note: 'Mid-Month Advance', edited: false },
+      { id: 'PAY-3', date: addDaysStr(today, -2), partyType: 'walkin', partyId: 'WI-1', partyName: 'Walk-in Cash Sale (2L)', kind: 'walkin', amount: 120, mode: 'Cash', note: 'Gate Walk-in', edited: false }
+    ];
+
+    const expenses = [
+      { id: 'EXP-1', date: `${month}-01`, bucket: 'Launch CapEx', category: 'Canister / Tools', description: '2 × 25L Milk Canisters', mode: 'Cash', amount: 2200 },
+      { id: 'EXP-2', date: `${month}-01`, bucket: 'Launch CapEx', category: 'Canister / Tools', description: 'Lactometer + Measuring Set + Strainer', mode: 'Cash', amount: 1100 },
+      { id: 'EXP-3', date: `${month}-01`, bucket: 'Operating', category: 'Toto Rent', description: 'Monthly E-Rickshaw Rent', mode: 'UPI', amount: 8000 },
+      { id: 'EXP-4', date: today, bucket: 'Operating', category: 'Toto Charging', description: 'Daily Battery Charging', mode: 'Cash', amount: 50 }
+    ];
+
+    return {
+      version: 4,
+      isDemo: true,
+      demoBannerDismissed: false,
+      darkMode: false,
+      lastBackupAt: null,
+      settings: {
+        dairyName: 'Gaudhan Dairy Pro',
+        ownerName: 'Dairy Owner',
+        ownerPhone: '9835000000',
+        upiId: 'gaudhandairy@ybl',
+        buyRate: 35,
+        sellRate: 60,
+        totoRent: 8000,
+        launchBudget: 15000,
+        qrDataUrl: ''
+      },
+      customers,
+      farmers,
+      deliveries,
+      collections,
+      walkinSales,
+      payments,
+      expenses
+    };
+  }
+
+  let state = loadState();
+  let activeTab = 'home';
+  let activeDate = getTodayStr();
+  let activeMonth = activeDate.slice(0, 7);
+  let delivShift = 'morning';
+  let gaonShift = 'morning';
+  let selectedColony = 'ALL';
+  let routeEditMode = false;
+  let extraMode = 'add';
+  let chartMode = 'liters';
+  let currentHisabSub = 'customers';
+  let currentStudioSub = 'qr';
+  let exportRangeMode = 'month';
+  let pbContext = { type: 'customer', id: '', rangeMode: 'month', innerTab: 'milk' };
+  let currentReceipt = { dataUrl: '', phone: '', caption: '', filename: '' };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.customers)) return parsed;
+      }
+    } catch (e) {}
+    const demo = createDemoState();
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(demo)); } catch (e) {}
+    return demo;
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('saveStatusText').textContent = `Saved • ${t}`;
+    } catch (e) {
+      showToast('Storage full! Download JSON Backup now.');
+    }
+  }
+
+  function pushUndo() { undoSnapshot = JSON.stringify(state); }
+
+  function performUndo() {
+    if (!undoSnapshot) return;
+    state = JSON.parse(undoSnapshot);
+    undoSnapshot = null;
+    saveState();
+    refreshAll();
+    if (!document.getElementById('passbookModal').classList.contains('hidden')) renderPassbookBody();
+    showToast('Action undone ✓', false);
+  }
+
+  function showToast(msg, allowUndo = false) {
+    const el = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    document.getElementById('toastUndoBtn').classList.toggle('hidden', !(allowUndo && undoSnapshot));
+    el.classList.add('show');
+    clearTimeout(undoTimer);
+    undoTimer = setTimeout(() => el.classList.remove('show'), 5000);
+  }
+
+  function toggleDarkMode(on) {
+    state.darkMode = !!on;
+    document.documentElement.classList.toggle('dark', state.darkMode);
+    document.getElementById('metaThemeColor').setAttribute('content', state.darkMode ? '#022c22' : '#064e3b');
+    saveState();
+  }
+
+  function dismissDemoBanner() {
+    state.demoBannerDismissed = true;
+    saveState();
+    document.getElementById('demoBanner').classList.add('hidden');
+  }
+
+  // =========================================================================
+  // 4. NAVIGATION, MODALS & DATE SYNC
+  // =========================================================================
+  function switchTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll('.tab-view').forEach(s => s.classList.add('hidden'));
+    document.getElementById(`tab-${tab}`).classList.remove('hidden');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    document.getElementById('mainViewport').scrollTop = 0;
+    refreshCurrentTab();
+  }
+
+  function syncActiveDate(dt) {
+    if (!dt) return;
+    activeDate = dt;
+    activeMonth = dt.slice(0, 7);
+    syncInputs();
+    refreshAll();
+  }
+
+  function shiftActiveDate(delta) { syncActiveDate(addDaysStr(activeDate, delta)); }
+
+  function syncActiveMonth(m) {
+    if (!m) return;
+    activeMonth = m;
+    syncInputs();
+    refreshAll();
+  }
+
+  function shiftActiveMonth(delta) {
+    const [y, m] = activeMonth.split('-').map(Number);
+    const dt = new Date(y, m - 1 + delta, 1);
+    syncActiveMonth(`${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`);
+  }
+
+  function syncInputs() {
+    ['delivDate', 'gaonDate'].forEach(id => { const el = document.getElementById(id); if (el) el.value = activeDate; });
+    ['homeMonth', 'hisabCustMonth', 'hisabFarmMonth', 'expMonthFilter', 'csvMonth'].forEach(id => { const el = document.getElementById(id); if (el) el.value = activeMonth; });
+    const r = monthStartEnd(activeMonth);
+    if (!document.getElementById('histFrom').value) { document.getElementById('histFrom').value = r.from; document.getElementById('histTo').value = r.to; }
+    if (!document.getElementById('csvFrom').value) { document.getElementById('csvFrom').value = r.from; document.getElementById('csvTo').value = r.to; }
+  }
+
+  function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+  function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+  function backdropClose(e, id) { if (e.target.id === id) closeModal(id); }
+
+  // =========================================================================
+  // 5. FINANCIAL & LEDGER ENGINE
+  // =========================================================================
+  function getCustomerStats(cust, fromDate, toDate) {
+    let regL = 0, extraL = 0, trialVoidL = 0, gross = 0;
+    Object.keys(state.deliveries).forEach(dt => {
+      if (dt < fromDate || dt > toDate) return;
+      ['morning', 'evening'].forEach(sh => {
+        const rec = state.deliveries[dt]?.[sh]?.[cust.id];
+        if (!rec || rec.status !== 'delivered') return;
+        const rQty = rec.extraMode === 'only' ? 0 : R2(rec.qty);
+        const eQty = R2(rec.extra);
+        const rate = Number(rec.rate || cust.rate || state.settings.sellRate || 60);
+        if (cust.trialStatus === 'cancelled') {
+          trialVoidL = R2(trialVoidL + rQty + eQty);
+        } else {
+          regL = R2(regL + rQty);
+          extraL = R2(extraL + eQty);
+          gross = R2(gross + (rQty + eQty) * rate);
+        }
+      });
+    });
+
+    const paid = state.payments
+      .filter(p => p.partyType === 'customer' && p.partyId === cust.id && p.date >= fromDate && p.date <= toDate)
+      .reduce((s, p) => R2(s + Number(p.amount)), 0);
+
+    const totalL = R2(regL + extraL);
+    const due = R2(gross - paid);
+    return { regL, extraL, trialVoidL, totalL, gross, paid, due };
+  }
+
+  function getFarmerStats(farmer, fromDate, toDate) {
+    let mornL = 0, eveL = 0, clrSum = 0, clrCnt = 0;
+    Object.keys(state.collections).forEach(dt => {
+      if (dt < fromDate || dt > toDate) return;
+      ['morning', 'evening'].forEach(sh => {
+        const rec = state.collections[dt]?.[sh]?.[farmer.id];
+        if (!rec || rec.rejected) return;
+        const l = R2(rec.liters);
+        if (sh === 'morning') mornL = R2(mornL + l); else eveL = R2(eveL + l);
+        if (l > 0 && Number(rec.clr) > 0) { clrSum += Number(rec.clr); clrCnt++; }
+      });
+    });
+    const totalL = R2(mornL + eveL);
+    const rate = Number(farmer.rate || state.settings.buyRate || 35);
+    const gross = R2(totalL * rate);
+    const avgClr = clrCnt ? R2(clrSum / clrCnt) : 0;
+
+    const advances = state.payments
+      .filter(p => p.partyType === 'farmer' && p.partyId === farmer.id && p.kind === 'advance' && p.date >= fromDate && p.date <= toDate)
+      .reduce((s, p) => R2(s + Number(p.amount)), 0);
+    const payouts = state.payments
+      .filter(p => p.partyType === 'farmer' && p.partyId === farmer.id && p.kind !== 'advance' && p.date >= fromDate && p.date <= toDate)
+      .reduce((s, p) => R2(s + Number(p.amount)), 0);
+    const totalPaid = R2(advances + payouts);
+    const due = R2(gross - totalPaid);
+    return { mornL, eveL, totalL, avgClr, rate, gross, advances, payouts, totalPaid, due };
+  }
+
+  function getShiftRecon(dt, sh) {
+    let collected = 0, delivered = 0, trialFree = 0;
+    Object.values(state.collections[dt]?.[sh] || {}).forEach(r => { if (!r.rejected) collected = R2(collected + R2(r.liters)); });
+    Object.entries(state.deliveries[dt]?.[sh] || {}).forEach(([cid, r]) => {
+      if (r.status !== 'delivered') return;
+      const c = state.customers.find(x => x.id === cid);
+      const q = (r.extraMode === 'only' ? 0 : R2(r.qty)) + R2(r.extra);
+      if (c && c.trialStatus === 'cancelled') trialFree = R2(trialFree + q);
+      else delivered = R2(delivered + q);
+    });
+    const walkin = state.walkinSales.filter(w => w.date === dt && w.shift === sh).reduce((s, w) => R2(s + R2(w.liters)), 0);
+    const left = R2(collected - delivered - trialFree - walkin);
+    return { collected, delivered, trialFree, walkin, left };
+  }
+
+  // =========================================================================
+  // 6. TAB 1: DASHBOARD & 7-DAY INTERACTIVE CHART
+  // =========================================================================
+  function setChartMode(m) {
+    chartMode = m;
+    document.getElementById('chartModeLit').className = `seg-btn ${m === 'liters' ? 'active' : ''}`;
+    document.getElementById('chartModeProf').className = `seg-btn ${m === 'profit' ? 'active-gold' : ''}`;
+    renderSevenDayChart();
+  }
+
+  function renderSevenDayChart() {
+    const pts = [];
+    for (let i = 6; i >= 0; i--) {
+      const dt = addDaysStr(activeDate, -i);
+      const m = getShiftRecon(dt, 'morning');
+      const e = getShiftRecon(dt, 'evening');
+      const soldL = R2(m.delivered + e.delivered + m.walkin + e.walkin);
+      const collL = R2(m.collected + e.collected);
+      const prof = R2(soldL * (state.settings.sellRate || 60) - collL * (state.settings.buyRate || 35));
+      pts.push({ dt, lbl: dt.slice(8), soldL, prof });
+    }
+    const maxVal = Math.max(10, ...pts.map(p => chartMode === 'liters' ? p.soldL : Math.max(0, p.prof)));
+
+    document.getElementById('sevenDayChart').innerHTML = pts.map(p => {
+      const v = chartMode === 'liters' ? p.soldL : Math.max(0, p.prof);
+      const pct = Math.max(6, Math.round((v / maxVal) * 100));
+      const disp = chartMode === 'liters' ? `${p.soldL}L` : INR(p.prof);
+      return `
+        <div class="chart-col" onclick="document.getElementById('chartTooltip').textContent='${p.dt}: ${p.soldL}L sold • Gross Profit ${INR(p.prof)}'">
+          <div class="chart-val">${disp}</div>
+          <div class="chart-bar-bg">
+            <div class="chart-bar-fill ${chartMode === 'profit' ? 'gold' : ''}" style="height:${pct}%;"></div>
+          </div>
+          <div class="chart-lbl">${p.lbl}</div>
+        </div>`;
+    }).join('');
+  }
+
+  function renderHomeTab() {
+    document.getElementById('homeDateLbl').textContent = activeDate;
+    const mR = getShiftRecon(activeDate, 'morning');
+    const eR = getShiftRecon(activeDate, 'evening');
+
+    const mLoad = Math.max(mR.collected, mR.delivered);
+    document.getElementById('hmMornCan1').style.width = `${Math.min(100, (mLoad / 25) * 100)}%`;
+    document.getElementById('hmMornCan2').style.width = `${Math.min(100, (Math.max(0, mLoad - 25) / 25) * 100)}%`;
+    document.getElementById('hmMornRatio').textContent = `${mR.delivered} / 50 L`;
+    document.getElementById('hmMornColl').textContent = `${mR.collected}L`;
+    document.getElementById('hmMornSold').textContent = `${mR.delivered}L`;
+    document.getElementById('hmMornLeft').textContent = `${mR.left}L`;
+
+    const eLoad = Math.max(eR.collected, eR.delivered);
+    document.getElementById('hmEveCan1').style.width = `${Math.min(100, (eLoad / 25) * 100)}%`;
+    document.getElementById('hmEveCan2').style.width = `${Math.min(100, (Math.max(0, eLoad - 25) / 25) * 100)}%`;
+    document.getElementById('hmEveRatio').textContent = `${eR.delivered} / 50 L`;
+    document.getElementById('hmEveColl').textContent = `${eR.collected}L`;
+    document.getElementById('hmEveSold').textContent = `${eR.delivered}L`;
+    document.getElementById('hmEveLeft').textContent = `${eR.left}L`;
+
+    const rb = document.getElementById('homeReconBadge');
+    const totalLeft = R2(mR.left + eR.left);
+    rb.textContent = totalLeft === 0 ? 'Balanced' : (totalLeft > 0 ? `+${totalLeft}L Unsold` : `${totalLeft}L Diff`);
+    rb.className = `badge ${totalLeft === 0 ? 'badge-emerald' : 'badge-gold'}`;
+
+    const { from, to } = monthStartEnd(activeMonth);
+    let rev = 0, billedL = 0, custDue = 0;
+    state.customers.forEach(c => {
+      const s = getCustomerStats(c, from, to);
+      rev = R2(rev + s.gross);
+      billedL = R2(billedL + s.totalL);
+      if (s.due > 0) custDue = R2(custDue + s.due);
+    });
+    const wiRev = state.walkinSales.filter(w => w.date >= from && w.date <= to).reduce((s, w) => R2(s + Number(w.amount)), 0);
+    rev = R2(rev + wiRev);
+
+    let cost = 0, farmDue = 0;
+    state.farmers.forEach(f => {
+      const s = getFarmerStats(f, from, to);
+      cost = R2(cost + s.gross);
+      if (s.due > 0) farmDue = R2(farmDue + s.due);
+    });
+
+    const opExp = state.expenses.filter(e => e.bucket === 'Operating' && e.date >= from && e.date <= to).reduce((s, e) => R2(s + Number(e.amount)), 0);
+    const net = R2(rev - cost - opExp);
+    const margin = rev > 0 ? ((net / rev) * 100).toFixed(1) : '0.0';
+
+    const activeDays = Math.max(1, Object.keys(state.deliveries).filter(dt => dt >= from && dt <= to).length);
+    const avgDaily = R2(billedL / activeDays);
+
+    document.getElementById('hmNet').textContent = INR(net);
+    document.getElementById('hmMargin').textContent = `${margin}% Margin`;
+    document.getElementById('hmSoldL').textContent = `${billedL} L billed`;
+    document.getElementById('hmRev').textContent = INR(rev);
+    document.getElementById('hmCost').textContent = INR(cost);
+    document.getElementById('hmExp').textContent = INR(opExp);
+    document.getElementById('hmCustDue').textContent = INR(custDue);
+    document.getElementById('hmFarmDue').textContent = INR(farmDue);
+    document.getElementById('hmBeText').textContent = `${avgDaily} L/day`;
+    document.getElementById('hmBeBar').style.width = `${Math.min(100, (avgDaily / 10.7) * 100)}%`;
+
+    renderSevenDayChart();
+  }
+
+  // =========================================================================
+  // 7. TAB 2: DELIVERY & FLEXIBLE +EXTRA SHEET
+  // =========================================================================
+  function setDelivShift(sh) {
+    delivShift = sh;
+    document.getElementById('delivMornBtn').className = `seg-btn ${sh === 'morning' ? 'active' : ''}`;
+    document.getElementById('delivEveBtn').className = `seg-btn ${sh === 'evening' ? 'active' : ''}`;
+    renderDeliveryTab();
+  }
+
+  function toggleRouteEditMode() {
+    routeEditMode = !routeEditMode;
+    document.getElementById('routeEditBtn').className = routeEditMode ? 'btn btn-sm btn-gold' : 'btn btn-sm btn-ghost';
+    renderDeliveryTab();
+  }
+
+  function moveRoute(cid, dir) {
+    const sorted = [...state.customers].sort((a, b) => (a.routeOrder || 999) - (b.routeOrder || 999));
+    const idx = sorted.findIndex(c => c.id === cid);
+    const tgt = idx + dir;
+    if (idx < 0 || tgt < 0 || tgt >= sorted.length) return;
+    [sorted[idx], sorted[tgt]] = [sorted[tgt], sorted[idx]];
+    sorted.forEach((c, i) => { c.routeOrder = i + 1; });
+    saveState();
+    renderDeliveryTab();
+  }
+
+  function renderDeliveryTab() {
+    const r = getShiftRecon(activeDate, delivShift);
+    document.getElementById('dlvCollL').textContent = `${r.collected} L`;
+    document.getElementById('dlvRemL').textContent = `${r.left} L`;
+    document.getElementById('dlvSoldL').textContent = `${r.delivered}L`;
+    document.getElementById('dlvTrialL').textContent = `${r.trialFree}L`;
+    document.getElementById('dlvCashL').textContent = `${r.walkin}L`;
+
+    const cols = ['ALL', ...new Set(state.customers.map(c => c.colony).filter(Boolean))];
+    document.getElementById('colonyChips').innerHTML = cols.map(c => `<button class="chip ${selectedColony === c ? 'active' : ''}" onclick="selectedColony='${escHtml(c)}'; renderDeliveryTab();">${c === 'ALL' ? 'All Colonies' : escHtml(c)}</button>`).join('');
+
+    const q = (document.getElementById('delivSearch').value || '').toLowerCase();
+    const logs = state.deliveries[activeDate]?.[delivShift] || {};
+    const list = [...state.customers]
+      .sort((a, b) => (a.routeOrder || 999) - (b.routeOrder || 999))
+      .filter(c => (selectedColony === 'ALL' || c.colony === selectedColony) && (!q || `${c.id} ${c.name} ${c.colony} ${c.house}`.toLowerCase().includes(q)));
+
+    const box = document.getElementById('deliveryList');
+    if (!list.length) {
+      box.innerHTML = `<div class="card text-xs muted" style="text-align:center; padding:24px;">No customers found. Tap <strong>+ Customer</strong> above.</div>`;
+      return;
+    }
+
+    box.innerHTML = list.map(c => {
+      const base = delivShift === 'morning' ? R2(c.morningQty) : R2(c.eveningQty);
+      const rec = logs[c.id];
+      const st = rec?.status || 'pending';
+      const ex = R2(rec?.extra || 0);
+      const cls = c.paused ? 'state-paused' : (st === 'delivered' ? 'state-delivered' : (st === 'absent' ? 'state-absent' : ''));
+
+      let trialBar = '';
+      if (c.trialStatus === 'trial') {
+        trialBar = `
+          <div class="row-between mt-2" style="background:var(--gold-soft); border:1px solid var(--gold-light); border-radius:10px; padding:6px 10px;">
+            <span class="text-2xs font-extrabold text-gold">2-Day Quality Trial</span>
+            <div class="row" style="gap:5px;">
+              <button class="btn btn-xs btn-primary" onclick="setTrialStatus('${c.id}','passed')">Pass Trial</button>
+              <button class="btn btn-xs btn-rose" onclick="setTrialStatus('${c.id}','cancelled')">Cancel ₹0</button>
+            </div>
+          </div>`;
+      } else if (c.trialStatus === 'cancelled') {
+        trialBar = `<div class="mt-2"><span class="badge badge-rose">Trial Cancelled (₹0 Billed)</span></div>`;
+      }
+
+      return `
+        <div class="entity-card ${cls}">
+          <div class="row-between" style="align-items:flex-start;">
+            <div style="min-width:0;">
+              <div class="row-wrap" style="gap:5px;">
+                <span class="badge" style="background:#064e3b; color:#fff;">#${c.routeOrder} ${escHtml(c.id)}</span>
+                <span class="text-sm font-extrabold">${escHtml(c.name)}</span>
+                <span class="badge badge-emerald">${base}L • ₹${c.rate}</span>
+                ${ex > 0 ? `<span class="badge badge-gold">${rec.extraMode === 'only' ? `Only ${ex}L` : `+${ex}L Extra`}</span>` : ''}
+                ${c.paused ? '<span class="badge badge-slate">Paused</span>' : ''}
+              </div>
+              <div class="text-xs muted mt-1">${escHtml(c.colony)} • ${escHtml(c.house)}</div>
+            </div>
+            <div class="row" style="gap:5px; flex-shrink:0;">
+              ${routeEditMode ? `<button class="btn-icon" onclick="moveRoute('${c.id}',-1)">↑</button><button class="btn-icon" onclick="moveRoute('${c.id}',1)">↓</button>` : ''}
+              <button class="btn-icon" onclick="openPassbook('customer','${c.id}')" title="Passbook">${ICON_BOOK}</button>
+              <a class="btn-icon wa" href="https://wa.me/91${escHtml(c.phone)}" target="_blank" title="WhatsApp">${ICON_WA}</a>
+              <button class="btn-icon edit" onclick="openCustomerModal('${c.id}')" title="Edit">${ICON_EDIT}</button>
+            </div>
+          </div>
+          ${trialBar}
+          <div class="grid-3 mt-2" style="gap:6px;">
+            <button class="btn btn-sm ${st === 'delivered' && ex === 0 ? 'btn-primary' : 'btn-emerald-soft'}" onclick="markDelivery('${c.id}','delivered')">Delivered</button>
+            <button class="btn btn-sm ${st === 'absent' ? 'btn-rose' : 'btn-rose-soft'}" onclick="markDelivery('${c.id}','absent')">Absent</button>
+            <button class="btn btn-sm ${ex > 0 ? 'btn-gold' : 'btn-gold-soft'}" onclick="openExtraModal('${c.id}')">${ex > 0 ? `+ Extra (${ex}L)` : '+ Extra'}</button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function markDelivery(cid, status) {
+    const c = state.customers.find(x => x.id === cid);
+    if (!c) return;
+    pushUndo();
+    if (!state.deliveries[activeDate]) state.deliveries[activeDate] = { morning: {}, evening: {} };
+    if (!state.deliveries[activeDate][delivShift]) state.deliveries[activeDate][delivShift] = {};
+    const base = delivShift === 'morning' ? R2(c.morningQty) : R2(c.eveningQty);
+    state.deliveries[activeDate][delivShift][cid] = status === 'delivered'
+      ? { status: 'delivered', qty: base > 0 ? base : 0.5, extra: 0, extraMode: 'add', rate: c.rate, note: '' }
+      : { status: 'absent', qty: 0, extra: 0, extraMode: 'add', rate: c.rate, note: '' };
+    saveState();
+    renderDeliveryTab();
+    showToast(`${c.name}: ${status === 'delivered' ? 'Delivered ✓' : 'Marked Absent'}`, true);
+  }
+
+  function markAllRemainingDelivered() {
+    pushUndo();
+    if (!state.deliveries[activeDate]) state.deliveries[activeDate] = { morning: {}, evening: {} };
+    if (!state.deliveries[activeDate][delivShift]) state.deliveries[activeDate][delivShift] = {};
+    let cnt = 0;
+    state.customers.forEach(c => {
+      if (c.paused || c.trialStatus === 'cancelled') return;
+      const base = delivShift === 'morning' ? R2(c.morningQty) : R2(c.eveningQty);
+      if (base > 0 && !state.deliveries[activeDate][delivShift][c.id]) {
+        state.deliveries[activeDate][delivShift][c.id] = { status: 'delivered', qty: base, extra: 0, extraMode: 'add', rate: c.rate, note: '' };
+        cnt++;
+      }
+    });
+    saveState();
+    renderDeliveryTab();
+    showToast(`${cnt} pending customers marked Delivered ✓`, true);
+  }
+
+  function openExtraModal(cid) {
+    const c = state.customers.find(x => x.id === cid);
+    if (!c) return;
+    const rec = state.deliveries[activeDate]?.[delivShift]?.[cid];
+    document.getElementById('extraCustId').value = cid;
+    document.getElementById('extraModalTitle').textContent = `+ Extra Milk: ${c.name}`;
+    document.getElementById('extraModalSub').textContent = `${c.colony} • Regular ${delivShift}: ${delivShift === 'morning' ? c.morningQty : c.eveningQty}L`;
+    document.getElementById('extraQtyInput').value = rec?.extra || '';
+    document.getElementById('extraRateInput').value = rec?.rate || c.rate || 60;
+    document.getElementById('extraNoteInput').value = rec?.note || '';
+    setExtraMode(rec?.extraMode || 'add');
+    openModal('extraMilkModal');
+  }
+
+  function setExtraPreset(v) { document.getElementById('extraQtyInput').value = v; }
+  function setExtraMode(m) {
+    extraMode = m;
+    document.getElementById('extraModeAddBtn').className = `seg-btn ${m === 'add' ? 'active' : ''}`;
+    document.getElementById('extraModeOnlyBtn').className = `seg-btn ${m === 'only' ? 'active' : ''}`;
+  }
+
+  function saveExtraMilk() {
+    const cid = document.getElementById('extraCustId').value;
+    const c = state.customers.find(x => x.id === cid);
+    const ex = R2(document.getElementById('extraQtyInput').value);
+    if (!c || ex <= 0) { showToast('Enter extra liters > 0'); return; }
+    pushUndo();
+    if (!state.deliveries[activeDate]) state.deliveries[activeDate] = { morning: {}, evening: {} };
+    if (!state.deliveries[activeDate][delivShift]) state.deliveries[activeDate][delivShift] = {};
+    const base = delivShift === 'morning' ? R2(c.morningQty) : R2(c.eveningQty);
+    state.deliveries[activeDate][delivShift][cid] = {
+      status: 'delivered',
+      qty: extraMode === 'only' ? 0 : base,
+      extra: ex,
+      extraMode,
+      rate: Number(document.getElementById('extraRateInput').value) || c.rate || 60,
+      note: document.getElementById('extraNoteInput').value.trim()
+    };
+    saveState();
+    closeModal('extraMilkModal');
+    renderDeliveryTab();
+    showToast(`Saved +${ex}L Extra for ${c.name} ✓`, true);
+  }
+
+  function clearExtraMilk() {
+    const cid = document.getElementById('extraCustId').value;
+    const rec = state.deliveries[activeDate]?.[delivShift]?.[cid];
+    if (rec) { pushUndo(); rec.extra = 0; rec.extraMode = 'add'; rec.note = ''; saveState(); renderDeliveryTab(); showToast('Extra milk cleared', true); }
+    closeModal('extraMilkModal');
+  }
+
+  function setTrialStatus(cid, st) {
+    const c = state.customers.find(x => x.id === cid);
+    if (!c) return;
+    pushUndo();
+    c.trialStatus = st;
+    saveState();
+    renderDeliveryTab();
+    showToast(`${c.name}: Trial ${st.toUpperCase()}`, true);
+  }
+
+  // =========================================================================
+  // 8. TAB 3: GAON COLLECTION
+  // =========================================================================
+  function setGaonShift(sh) {
+    gaonShift = sh;
+    document.getElementById('gaonMornBtn').className = `seg-btn ${sh === 'morning' ? 'active-gold' : ''}`;
+    document.getElementById('gaonEveBtn').className = `seg-btn ${sh === 'evening' ? 'active-gold' : ''}`;
+    renderGaonTab();
+  }
+
+  function renderGaonTab() {
+    const logs = state.collections[activeDate]?.[gaonShift] || {};
+    let tot = 0, cSum = 0, cCnt = 0;
+    Object.values(logs).forEach(r => {
+      if (r.rejected) return;
+      const l = R2(r.liters);
+      tot = R2(tot + l);
+      if (l > 0 && Number(r.clr) > 0) { cSum += Number(r.clr); cCnt++; }
+    });
+    document.getElementById('gaonTotalL').textContent = `${tot} L`;
+    document.getElementById('gaonAvgClr').textContent = cCnt ? `${R2(cSum / cCnt)} CLR` : '— CLR';
+    document.getElementById('gaonBar').style.width = `${Math.min(100, (tot / 50) * 100)}%`;
+
+    const box = document.getElementById('farmerList');
+    if (!state.farmers.length) {
+      box.innerHTML = `<div class="card text-xs muted" style="text-align:center; padding:24px;">No Kisaan added yet.</div>`;
+      return;
+    }
+
+    box.innerHTML = state.farmers.map(f => {
+      const comm = gaonShift === 'morning' ? f.morningQty : f.eveningQty;
+      const rec = logs[f.id];
+      const lit = rec ? rec.liters : comm;
+      const clr = rec ? rec.clr : 29;
+      const isRej = rec?.rejected;
+
+      let badge = `<span class="badge badge-emerald">${clr} CLR • Pure</span>`;
+      if (clr >= 27 && clr < 28) badge = `<span class="badge badge-gold">${clr} CLR • Borderline</span>`;
+      if (clr < 27) badge = `<span class="badge badge-rose">${clr} CLR • Water Alert</span>`;
+      if (isRej) badge = `<span class="badge badge-rose">Absent / Rejected (0L)</span>`;
+
+      return `
+        <div class="entity-card" style="${rec ? (isRej ? 'border-color:var(--rose); background:var(--rose-soft);' : 'border-color:var(--gold); background:var(--gold-soft);') : ''}">
+          <div class="row-between" style="align-items:flex-start;">
+            <div>
+              <div class="row-wrap" style="gap:5px;">
+                <span class="badge" style="background:#b45309; color:#fff;">${escHtml(f.id)}</span>
+                <span class="text-sm font-extrabold">${escHtml(f.name)}</span>
+                <span class="text-xs muted">(${escHtml(f.village)})</span>
+              </div>
+              <div class="row-wrap mt-1" style="gap:6px;">
+                <span class="text-xs muted">₹${f.rate}/L</span>
+                ${badge}
+              </div>
+            </div>
+            <div class="row" style="gap:5px;">
+              <button class="btn-icon" onclick="openNewPaymentModal('farmer','${f.id}','${escHtml(f.name)}',0,'advance')" title="Pay / Advance">${ICON_PAY}</button>
+              <button class="btn-icon" onclick="openPassbook('farmer','${f.id}')" title="Passbook">${ICON_BOOK}</button>
+              <button class="btn-icon edit" onclick="openFarmerModal('${f.id}')" title="Edit">${ICON_EDIT}</button>
+            </div>
+          </div>
+          <div class="grid-3 mt-2" style="align-items:end; gap:6px;">
+            <div><label class="label">Liters</label><input type="number" id="fLit_${f.id}" class="input" step="0.5" min="0" value="${lit}" /></div>
+            <div><label class="label">CLR Reading</label><input type="number" id="fClr_${f.id}" class="input" step="0.5" min="15" max="38" value="${clr}" /></div>
+            <div class="row" style="gap:4px;">
+              <button class="btn btn-sm ${rec && !isRej ? 'btn-primary' : 'btn-gold'} w-full" style="min-height:40px;" onclick="logFarmerCollection('${f.id}',false)">${rec && !isRej ? 'Saved ✓' : 'Save'}</button>
+              <button class="btn btn-sm btn-rose-soft" style="min-height:40px; padding:0 10px;" onclick="logFarmerCollection('${f.id}',true)" title="Absent / Reject">✕</button>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function logFarmerCollection(fid, rejected) {
+    const f = state.farmers.find(x => x.id === fid);
+    if (!f) return;
+    const liters = rejected ? 0 : R2(document.getElementById(`fLit_${fid}`).value);
+    const clr = R2(document.getElementById(`fClr_${fid}`).value) || 28;
+    pushUndo();
+    if (!state.collections[activeDate]) state.collections[activeDate] = { morning: {}, evening: {} };
+    if (!state.collections[activeDate][gaonShift]) state.collections[activeDate][gaonShift] = {};
+    state.collections[activeDate][gaonShift][fid] = { liters, clr, rejected };
+    saveState();
+    renderGaonTab();
+    showToast(rejected ? `${f.name}: Marked Absent/Rejected` : `${f.name}: ${liters}L (${clr} CLR) Saved ✓`, true);
+  }
+
+  // =========================================================================
+  // 9. TAB 4: HISAB, EDITABLE PAYMENTS & EDITABLE EXPENSES
+  // =========================================================================
+  function setHisabSub(sub) {
+    currentHisabSub = sub;
+    ['customers', 'farmers', 'history', 'expenses'].forEach(k => {
+      document.getElementById(`hisabBtn-${k}`).classList.toggle('active', k === sub);
+      document.getElementById(`hisabView-${k}`).classList.toggle('hidden', k !== sub);
+    });
+    renderHisabTab();
+  }
+
+  function renderHisabTab() {
+    if (currentHisabSub === 'customers') renderHisabCustomers();
+    if (currentHisabSub === 'farmers') renderHisabFarmers();
+    if (currentHisabSub === 'history') renderPaymentHistory();
+    if (currentHisabSub === 'expenses') renderExpensesTab();
+  }
+
+  function renderHisabCustomers() {
+    const { from, to } = monthStartEnd(activeMonth);
+    const q = (document.getElementById('hisabCustSearch').value || '').toLowerCase();
+    let totBilled = 0, totPaid = 0, totDue = 0;
+
+    const list = state.customers.filter(c => !q || `${c.id} ${c.name} ${c.colony}`.toLowerCase().includes(q));
+    const cards = list.map(c => {
+      const s = getCustomerStats(c, from, to);
+      totBilled = R2(totBilled + s.gross);
+      totPaid = R2(totPaid + s.paid);
+      if (s.due > 0) totDue = R2(totDue + s.due);
+
+      const waMsg = encodeURIComponent(`*${state.settings.dairyName} - ${activeMonth} Bill*\nNamaste ${c.name} ji (${c.colony}),\n• Regular: ${s.regL}L | Extra: ${s.extraL}L\n• Total Milk: ${s.totalL}L @ ₹${c.rate}/L\n• Total Bill: ${INR(s.gross)}\n• Paid: ${INR(s.paid)}\n• *Net Due: ${INR(s.due)}*\nUPI: ${state.settings.upiId}`);
+
+      return `
+        <div class="card">
+          <div class="row-between">
+            <div>
+              <div class="row" style="gap:6px;">
+                <span class="badge" style="background:#064e3b; color:#fff;">${escHtml(c.id)}</span>
+                <span class="text-sm font-extrabold">${escHtml(c.name)}</span>
+                ${s.gross > 0 && s.due <= 0 ? '<span class="badge badge-emerald">PAID</span>' : ''}
+              </div>
+              <div class="text-xs muted mt-1">${escHtml(c.colony)} • Reg ${s.regL}L + Ex ${s.extraL}L ${s.trialVoidL > 0 ? `• Trial Void ${s.trialVoidL}L` : ''}</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="text-2xs muted">Net Due</div>
+              <div class="text-lg font-extrabold ${s.due > 0 ? 'text-rose' : 'text-emerald'}">${INR(s.due)}</div>
+            </div>
+          </div>
+          <div class="grid-3 mt-2" style="background:var(--surface-alt); padding:7px; border-radius:10px; border:1px solid var(--border); text-align:center; font-size:11px;">
+            <div><span class="muted text-2xs" style="display:block;">Bill</span><strong>${INR(s.gross)}</strong></div>
+            <div><span class="muted text-2xs" style="display:block;">Paid</span><strong class="text-emerald">${INR(s.paid)}</strong></div>
+            <div><span class="muted text-2xs" style="display:block;">Total L</span><strong>${s.totalL}L</strong></div>
+          </div>
+          <div class="grid-4 mt-2" style="gap:5px;">
+            <button class="btn btn-xs btn-emerald-soft" onclick="openNewPaymentModal('customer','${c.id}','${escHtml(c.name)}',${Math.max(0, s.due)},'receipt')">Pay</button>
+            <button class="btn btn-xs btn-primary" onclick="generateQrBillCard('${c.id}')">Bill + QR</button>
+            <a class="btn btn-xs btn-whatsapp" href="https://wa.me/91${escHtml(c.phone)}?text=${waMsg}" target="_blank">WA Notice</a>
+            <button class="btn btn-xs btn-ghost" onclick="openPassbook('customer','${c.id}')">Passbook</button>
+          </div>
+        </div>`;
+    }).join('');
+
+    document.getElementById('hisabCustTotals').innerHTML = `
+      <div><div class="text-2xs muted">Billed</div><div class="text-sm font-extrabold">${INR(totBilled)}</div></div>
+      <div><div class="text-2xs muted">Received</div><div class="text-sm font-extrabold text-emerald">${INR(totPaid)}</div></div>
+      <div><div class="text-2xs muted">Total Due</div><div class="text-sm font-extrabold text-rose">${INR(totDue)}</div></div>
+    `;
+    document.getElementById('hisabCustList').innerHTML = cards || `<div class="card text-xs muted" style="text-align:center;">No customers found.</div>`;
+  }
+
+  function renderHisabFarmers() {
+    const { from, to } = monthStartEnd(activeMonth);
+    let totL = 0, totGross = 0, totDue = 0;
+
+    const cards = state.farmers.map(f => {
+      const s = getFarmerStats(f, from, to);
+      totL = R2(totL + s.totalL);
+      totGross = R2(totGross + s.gross);
+      if (s.due > 0) totDue = R2(totDue + s.due);
+
+      const waMsg = encodeURIComponent(`*${state.settings.dairyName} - Kisaan Hisab (${activeMonth})*\nRam Ram ${f.name} ji (${f.village}),\n• Kul Doodh: ${s.totalL}L @ ₹${s.rate}/L (Avg ${s.avgClr} CLR)\n• Gross: ${INR(s.gross)}\n• Paid/Adv: ${INR(s.totalPaid)}\n• *Net Payable: ${INR(s.due)}*`);
+
+      return `
+        <div class="card">
+          <div class="row-between">
+            <div>
+              <div class="row" style="gap:6px;">
+                <span class="badge" style="background:#b45309; color:#fff;">${escHtml(f.id)}</span>
+                <span class="text-sm font-extrabold">${escHtml(f.name)}</span>
+                ${s.gross > 0 && s.due <= 0 ? '<span class="badge badge-emerald">SETTLED</span>' : ''}
+              </div>
+              <div class="text-xs muted mt-1">${escHtml(f.village)} • ${s.totalL}L • Avg ${s.avgClr} CLR</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="text-2xs muted">Net Payable</div>
+              <div class="text-lg font-extrabold ${s.due > 0 ? 'text-gold' : 'text-emerald'}">${INR(s.due)}</div>
+            </div>
+          </div>
+          <div class="grid-3 mt-2" style="gap:6px;">
+            <button class="btn btn-xs btn-gold-soft" onclick="openNewPaymentModal('farmer','${f.id}','${escHtml(f.name)}',${Math.max(0, s.due)},'payout')">Pay / Adv</button>
+            <a class="btn btn-xs btn-whatsapp" href="https://wa.me/91${escHtml(f.phone)}?text=${waMsg}" target="_blank">WA Slip</a>
+            <button class="btn btn-xs btn-ghost" onclick="openPassbook('farmer','${f.id}')">Passbook</button>
+          </div>
+        </div>`;
+    }).join('');
+
+    document.getElementById('hisabFarmTotals').innerHTML = `
+      <div><div class="text-2xs muted">Collected</div><div class="text-sm font-extrabold">${totL} L</div></div>
+      <div><div class="text-2xs muted">Gross</div><div class="text-sm font-extrabold">${INR(totGross)}</div></div>
+      <div><div class="text-2xs muted">Net Due</div><div class="text-sm font-extrabold text-gold">${INR(totDue)}</div></div>
+    `;
+    document.getElementById('hisabFarmList').innerHTML = cards || `<div class="card text-xs muted" style="text-align:center;">No Kisaan added yet.</div>`;
+  }
+
+  // ---- RECORD & EDIT PAYMENT LOGIC (CRITICAL FEATURE) ----
+  function openNewPaymentModal(partyType, partyId, partyName, due, kind) {
+    document.getElementById('editPayId').value = '';
+    document.getElementById('payPartyType').value = partyType;
+    document.getElementById('payPartyId').value = partyId;
+    document.getElementById('payOldAmt').value = '';
+    document.getElementById('payEditPreview').classList.add('hidden');
+    document.getElementById('payModalTitle').textContent = `Record Payment: ${partyName}`;
+    document.getElementById('payModalSub').textContent = due > 0 ? `Current Balance Due: ${INR(due)}` : 'Enter payment details';
+    document.getElementById('payAmt').value = due > 0 ? due : '';
+    document.getElementById('payDate').value = activeDate;
+    document.getElementById('payMode').value = 'UPI';
+    document.getElementById('payKind').value = kind;
+    document.getElementById('payNote').value = kind === 'advance' ? 'Mid-Month Advance' : '';
+    document.getElementById('paySubmitBtn').textContent = 'Confirm & Save Payment';
+    openModal('paymentModal');
+  }
+
+  function openEditPaymentModal(payId) {
+    const p = state.payments.find(x => x.id === payId);
+    if (!p) return;
+    document.getElementById('editPayId').value = p.id;
+    document.getElementById('payPartyType').value = p.partyType;
+    document.getElementById('payPartyId').value = p.partyId;
+    document.getElementById('payOldAmt').value = p.amount;
+    document.getElementById('payModalTitle').textContent = `Edit Payment: ${p.partyName}`;
+    document.getElementById('payModalSub').textContent = `Transaction ID: ${p.id}`;
+    document.getElementById('payAmt').value = p.amount;
+    document.getElementById('payDate').value = p.date;
+    document.getElementById('payMode').value = p.mode || 'UPI';
+    document.getElementById('payKind').value = p.kind || 'receipt';
+    document.getElementById('payNote').value = p.note || '';
+    document.getElementById('paySubmitBtn').textContent = 'Update Payment & Recalculate';
+    document.getElementById('payEditPreview').classList.remove('hidden');
+    updatePayEditPreview();
+    openModal('paymentModal');
+  }
+
+  function updatePayEditPreview() {
+    const oldVal = Number(document.getElementById('payOldAmt').value);
+    const newVal = Number(document.getElementById('payAmt').value) || 0;
+    if (!document.getElementById('editPayId').value) return;
+    document.getElementById('payEditPreviewText').textContent = `Old Amount: ${INR(oldVal)} → New Amount: ${INR(newVal)}`;
+  }
+
+  function submitPayment(e) {
+    e.preventDefault();
+    const editId = document.getElementById('editPayId').value;
+    const amount = R2(document.getElementById('payAmt').value);
+    const date = document.getElementById('payDate').value || activeDate;
+    const mode = document.getElementById('payMode').value;
+    const kind = document.getElementById('payKind').value;
+    const note = document.getElementById('payNote').value.trim();
+
+    pushUndo();
+    if (editId) {
+      const idx = state.payments.findIndex(x => x.id === editId);
+      if (idx > -1) {
+        state.payments[idx] = { ...state.payments[idx], amount, date, mode, kind, note, edited: true };
+        if (state.payments[idx].partyType === 'walkin') {
+          const w = state.walkinSales.find(x => x.id === state.payments[idx].partyId);
+          if (w) { w.amount = amount; w.date = date; w.mode = mode; w.note = note; }
+        }
+      }
+      saveState();
+      closeModal('paymentModal');
+      refreshAll();
+      if (!document.getElementById('passbookModal').classList.contains('hidden')) renderPassbookBody();
+      showToast(`Payment updated to ${INR(amount)} ✓`, true);
+    } else {
+      const partyType = document.getElementById('payPartyType').value;
+      const partyId = document.getElementById('payPartyId').value;
+      const party = partyType === 'customer' ? state.customers.find(c => c.id === partyId) : state.farmers.find(f => f.id === partyId);
+      state.payments.unshift({
+        id: 'PAY-' + Date.now(),
+        date,
+        partyType,
+        partyId,
+        partyName: party ? party.name : partyId,
+        kind,
+        amount,
+        mode,
+        note,
+        edited: false
+      });
+      saveState();
+      closeModal('paymentModal');
+      refreshAll();
+      showToast(`Recorded ${INR(amount)} (${mode}) ✓`, true);
+    }
+  }
+
+  function deletePayment(pid) {
+    const p = state.payments.find(x => x.id === pid);
+    if (!p) return;
+    pushUndo();
+    state.payments = state.payments.filter(x => x.id !== pid);
+    if (p.partyType === 'walkin') state.walkinSales = state.walkinSales.filter(w => w.id !== p.partyId);
+    saveState();
+    refreshAll();
+    if (!document.getElementById('passbookModal').classList.contains('hidden')) renderPassbookBody();
+    showToast('Payment deleted', true);
+  }
+
+  function buildPaymentRowHtml(p) {
+    const isOut = p.partyType === 'farmer';
+    const typeLbl = { receipt: 'Receipt', payout: 'Payout', advance: 'Advance', walkin: 'Walk-in' }[p.kind] || p.kind;
+    return `
+      <div class="card" style="padding:11px 13px; margin-bottom:8px;">
+        <div class="row-between">
+          <div style="min-width:0;">
+            <div class="row-wrap" style="gap:5px;">
+              <span class="badge ${isOut ? 'badge-gold' : 'badge-emerald'}">${typeLbl}</span>
+              <span class="text-sm font-extrabold">${escHtml(p.partyName)}</span>
+              <span class="badge badge-slate">${escHtml(p.mode)}</span>
+              ${p.edited ? '<span class="badge badge-blue">Edited</span>' : ''}
+            </div>
+            <div class="text-xs muted mt-1">${p.date}${p.note ? ' • ' + escHtml(p.note) : ''}</div>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <div class="text-base font-extrabold ${isOut ? 'text-gold' : 'text-emerald'}">${isOut ? '-' : '+'}${INR(p.amount)}</div>
+            <button class="btn-icon edit" onclick="openEditPaymentModal('${p.id}')" title="Edit Payment">${ICON_EDIT}</button>
+            <button class="btn-icon del" onclick="deletePayment('${p.id}')" title="Delete Payment">${ICON_TRASH}</button>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function renderPaymentHistory() {
+    const from = document.getElementById('histFrom').value || '2000-01-01';
+    const to = document.getElementById('histTo').value || '2099-12-31';
+    const tFilter = document.getElementById('histTypeFilter').value;
+    const mFilter = document.getElementById('histModeFilter').value;
+    const q = (document.getElementById('histSearch').value || '').toLowerCase();
+
+    const filtered = state.payments
+      .filter(p => p.date >= from && p.date <= to && (tFilter === 'ALL' || p.kind === tFilter) && (mFilter === 'ALL' || p.mode === mFilter) && (!q || `${p.partyName} ${p.note} ${p.partyId}`.toLowerCase().includes(q)))
+      .sort((a, b) => b.date.localeCompare(a.date));
+
+    let sIn = 0, sOut = 0;
+    filtered.forEach(p => { if (p.partyType === 'farmer') sOut = R2(sOut + Number(p.amount)); else sIn = R2(sIn + Number(p.amount)); });
+    document.getElementById('histSumIn').textContent = INR(sIn);
+    document.getElementById('histSumOut').textContent = INR(sOut);
+    document.getElementById('histSumNet').textContent = INR(R2(sIn - sOut));
+
+    document.getElementById('paymentHistoryList').innerHTML = filtered.length
+      ? filtered.map(buildPaymentRowHtml).join('')
+      : `<div class="card text-xs muted" style="text-align:center;">No payment transactions in this filter.</div>`;
+  }
+
+  // ---- EDITABLE EXPENSES ----
+  function openExpenseModal(editId = '') {
+    if (editId) {
+      const e = state.expenses.find(x => x.id === editId);
+      if (!e) return;
+      document.getElementById('expModalTitle').textContent = 'Edit Expense';
+      document.getElementById('editExpId').value = e.id;
+      document.getElementById('expDate').value = e.date;
+      document.getElementById('expBucket').value = e.bucket;
+      document.getElementById('expCat').value = e.category;
+      document.getElementById('expAmt').value = e.amount;
+      document.getElementById('expMode').value = e.mode || 'Cash';
+      document.getElementById('expDesc').value = e.description || '';
+    } else {
+      document.getElementById('expModalTitle').textContent = 'Add Expense';
+      document.getElementById('editExpId').value = '';
+      document.getElementById('expDate').value = activeDate;
+      document.getElementById('expBucket').value = 'Operating';
+      document.getElementById('expCat').value = 'Toto Charging';
+      document.getElementById('expAmt').value = '';
+      document.getElementById('expMode').value = 'Cash';
+      document.getElementById('expDesc').value = '';
+    }
+    openModal('expenseModal');
+  }
+
+  function saveExpense(ev) {
+    ev.preventDefault();
+    const editId = document.getElementById('editExpId').value;
+    const obj = {
+      date: document.getElementById('expDate').value || activeDate,
+      bucket: document.getElementById('expBucket').value,
+      category: document.getElementById('expCat').value,
+      amount: R2(document.getElementById('expAmt').value),
+      mode: document.getElementById('expMode').value,
+      description: document.getElementById('expDesc').value.trim() || document.getElementById('expCat').value
+    };
+    pushUndo();
+    if (editId) {
+      const idx = state.expenses.findIndex(x => x.id === editId);
+      if (idx > -1) state.expenses[idx] = { ...state.expenses[idx], ...obj };
+    } else {
+      state.expenses.unshift({ id: 'EXP-' + Date.now(), ...obj });
+    }
+    saveState();
+    closeModal('expenseModal');
+    refreshAll();
+    showToast(editId ? 'Expense updated ✓' : 'Expense added ✓', true);
+  }
+
+  function quickAddExpense(bucket, category, amount, description) {
+    pushUndo();
+    state.expenses.unshift({ id: 'EXP-' + Date.now(), date: activeDate, bucket, category, description, mode: 'Cash', amount });
+    saveState();
+    refreshAll();
+    showToast(`Added ${category} ${INR(amount)} ✓`, true);
+  }
+
+  function deleteExpense(id) {
+    pushUndo();
+    state.expenses = state.expenses.filter(e => e.id !== id);
+    saveState();
+    refreshAll();
+    showToast('Expense deleted', true);
+  }
+
+  function renderExpensesTab() {
+    const cap = Number(state.settings.launchBudget) || 15000;
+    const capex = state.expenses.filter(e => e.bucket === 'Launch CapEx').reduce((s, e) => R2(s + Number(e.amount)), 0);
+    const used = R2(capex + (Number(state.settings.totoRent) || 8000));
+    document.getElementById('launchCapLbl').textContent = INR(cap);
+    document.getElementById('launchUsedAmt').textContent = INR(used);
+    document.getElementById('launchProgressBar').style.width = `${Math.min(100, (used / cap) * 100)}%`;
+    const b = document.getElementById('launchStatusBadge');
+    b.textContent = used <= cap ? `${INR(cap - used)} Buffer Left` : `Over by ${INR(used - cap)}`;
+    b.className = `badge ${used <= cap ? 'badge-emerald' : 'badge-rose'}`;
+
+    const m = document.getElementById('expMonthFilter').value || activeMonth;
+    const list = state.expenses.filter(e => e.date && e.date.startsWith(m));
+    document.getElementById('expensesList').innerHTML = list.length ? list.map(e => `
+      <div class="row-between" style="padding:10px 0; border-bottom:1px solid var(--border);">
+        <div style="min-width:0;">
+          <div class="row-wrap" style="gap:5px;">
+            <span class="badge ${e.bucket === 'Launch CapEx' ? 'badge-blue' : 'badge-slate'}">${escHtml(e.category)}</span>
+            <span class="text-xs font-bold">${escHtml(e.description)}</span>
+          </div>
+          <div class="text-2xs muted mt-1">${e.date} • ${escHtml(e.mode)} • ${escHtml(e.bucket)}</div>
+        </div>
+        <div class="row" style="gap:5px; flex-shrink:0;">
+          <strong class="text-sm text-rose">${INR(e.amount)}</strong>
+          <button class="btn-icon edit" style="width:30px;height:30px;min-height:30px;" onclick="openExpenseModal('${e.id}')" title="Edit">${ICON_EDIT}</button>
+          <button class="btn-icon del" style="width:30px;height:30px;min-height:30px;" onclick="deleteExpense('${e.id}')" title="Delete">${ICON_TRASH}</button>
+        </div>
+      </div>`).join('') : `<div class="text-xs muted" style="text-align:center; padding:12px;">No expenses in ${m}.</div>`;
+  }
+
+  // =========================================================================
+  // 10. INDIVIDUAL PASSBOOK MODAL (MILK LOG + EDITABLE PAYMENTS)
+  // =========================================================================
+  function openPassbook(type, id) {
+    pbContext = { type, id, rangeMode: 'month', innerTab: 'milk' };
+    const r = monthStartEnd(activeMonth);
+    document.getElementById('pbFromInput').value = r.from;
+    document.getElementById('pbToInput').value = r.to;
+    setPbRangeMode('month');
+    setPbInnerTab('milk');
+    openModal('passbookModal');
+  }
+
+  function setPbRangeMode(mode) {
+    pbContext.rangeMode = mode;
+    document.getElementById('pbPillMonth').classList.toggle('active', mode === 'month');
+    document.getElementById('pbPillAll').classList.toggle('active', mode === 'all');
+    document.getElementById('pbPillCustom').classList.toggle('active', mode === 'custom');
+    document.getElementById('pbCustomWrap').classList.toggle('hidden', mode !== 'custom');
+    renderPassbookBody();
+  }
+
+  function setPbInnerTab(tab) {
+    pbContext.innerTab = tab;
+    document.getElementById('pbTabMilk').className = `seg-btn ${tab === 'milk' ? 'active' : ''}`;
+    document.getElementById('pbTabPays').className = `seg-btn ${tab === 'payments' ? 'active' : ''}`;
+    document.getElementById('pbMilkWrap').classList.toggle('hidden', tab !== 'milk');
+    document.getElementById('pbPaymentsWrap').classList.toggle('hidden', tab !== 'payments');
+  }
+
+  function getPbRange() {
+    if (pbContext.rangeMode === 'all') return { from: '2000-01-01', to: '2099-12-31' };
+    if (pbContext.rangeMode === 'custom') return { from: document.getElementById('pbFromInput').value || activeDate, to: document.getElementById('pbToInput').value || activeDate };
+    return monthStartEnd(activeMonth);
+  }
+
+  function renderPassbookBody() {
+    const { from, to } = getPbRange();
+    const isCust = pbContext.type === 'customer';
+    const party = isCust ? state.customers.find(c => c.id === pbContext.id) : state.farmers.find(f => f.id === pbContext.id);
+    if (!party) return;
+
+    document.getElementById('pbTitle').textContent = `${party.name} (${party.id})`;
+    document.getElementById('pbSub').textContent = `${isCust ? party.colony + ' • ' + party.house : party.village}`;
+
+    const sumEl = document.getElementById('pbSummaryGrid');
+    const milkEl = document.getElementById('pbMilkWrap');
+    const payEl = document.getElementById('pbPaymentsWrap');
+    const footEl = document.getElementById('pbFooterActions');
+
+    if (isCust) {
+      const s = getCustomerStats(party, from, to);
+      sumEl.innerHTML = `
+        <div class="card" style="margin:0;padding:8px;text-align:center;"><div class="text-2xs muted">Total L</div><div class="text-sm font-extrabold">${s.totalL}L</div></div>
+        <div class="card" style="margin:0;padding:8px;text-align:center;"><div class="text-2xs muted">Bill / Paid</div><div class="text-xs font-extrabold">${INR(s.gross)} / <span class="text-emerald">${INR(s.paid)}</span></div></div>
+        <div class="card" style="margin:0;padding:8px;text-align:center;"><div class="text-2xs muted">Net Due</div><div class="text-sm font-extrabold ${s.due > 0 ? 'text-rose' : 'text-emerald'}">${INR(s.due)}</div></div>
+      `;
+      const dates = Object.keys(state.deliveries).filter(dt => dt >= from && dt <= to).sort().reverse();
+      const rows = dates.map(dt => {
+        const m = state.deliveries[dt]?.morning?.[party.id], e = state.deliveries[dt]?.evening?.[party.id];
+        if (!m && !e) return '';
+        const fmt = r => !r ? '—' : (r.status === 'absent' ? 'Absent' : `${r.extraMode === 'only' ? 0 : r.qty}L${r.extra > 0 ? ' +' + r.extra + 'L' : ''}`);
+        return `<tr><td>${dt}</td><td>${fmt(m)}</td><td>${fmt(e)}</td></tr>`;
+      }).join('');
+      milkEl.innerHTML = `<table class="mini-table"><thead><tr><th>Date</th><th>Morning</th><th>Evening</th></tr></thead><tbody>${rows || '<tr><td colspan="3" class="muted">No deliveries.</td></tr>'}</tbody></table>`;
+      footEl.innerHTML = `
+        <button class="btn btn-xs btn-whatsapp" onclick="sharePassbookWa()">WA Statement</button>
+        <button class="btn btn-xs btn-emerald-soft" onclick="exportPassbookCsv()">Person CSV</button>
+        <button class="btn btn-xs btn-primary" onclick="closeModal('passbookModal'); generateQrBillCard('${party.id}');">HD Bill + QR</button>
+      `;
+    } else {
+      const s = getFarmerStats(party, from, to);
+      sumEl.innerHTML = `
+        <div class="card" style="margin:0;padding:8px;text-align:center;"><div class="text-2xs muted">Total L</div><div class="text-sm font-extrabold">${s.totalL}L</div></div>
+        <div class="card" style="margin:0;padding:8px;text-align:center;"><div class="text-2xs muted">Gross / Paid</div><div class="text-xs font-extrabold">${INR(s.gross)} / <span class="text-emerald">${INR(s.totalPaid)}</span></div></div>
+        <div class="card" style="margin:0;padding:8px;text-align:center;"><div class="text-2xs muted">Pending</div><div class="text-sm font-extrabold text-gold">${INR(s.due)}</div></div>
+      `;
+      const dates = Object.keys(state.collections).filter(dt => dt >= from && dt <= to).sort().reverse();
+      const rows = dates.map(dt => {
+        const m = state.collections[dt]?.morning?.[party.id], e = state.collections[dt]?.evening?.[party.id];
+        if (!m && !e) return '';
+        const fmt = r => !r ? '—' : (r.rejected ? 'Rejected' : `${r.liters}L (${r.clr})`);
+        return `<tr><td>${dt}</td><td>${fmt(m)}</td><td>${fmt(e)}</td></tr>`;
+      }).join('');
+      milkEl.innerHTML = `<table class="mini-table"><thead><tr><th>Date</th><th>Morning</th><th>Evening</th></tr></thead><tbody>${rows || '<tr><td colspan="3" class="muted">No collections.</td></tr>'}</tbody></table>`;
+      footEl.innerHTML = `
+        <button class="btn btn-xs btn-whatsapp" onclick="sharePassbookWa()">WA Statement</button>
+        <button class="btn btn-xs btn-gold-soft" onclick="exportPassbookCsv()">Person CSV</button>
+        <button class="btn btn-xs btn-primary" onclick="openNewPaymentModal('farmer','${party.id}','${escHtml(party.name)}',${Math.max(0, s.due)},'payout')">+ Pay</button>
+      `;
+    }
+
+    const pays = state.payments.filter(p => p.partyType === pbContext.type && p.partyId === party.id && p.date >= from && p.date <= to);
+    payEl.innerHTML = pays.length ? pays.map(buildPaymentRowHtml).join('') : `<div class="card text-xs muted" style="text-align:center;">No payments in this period.</div>`;
+  }
+
+  function sharePassbookWa() {
+    const { from, to } = getPbRange();
+    const isCust = pbContext.type === 'customer';
+    const party = isCust ? state.customers.find(c => c.id === pbContext.id) : state.farmers.find(f => f.id === pbContext.id);
+    if (!party) return;
+    let msg = '';
+    if (isCust) {
+      const s = getCustomerStats(party, from, to);
+      msg = `*${state.settings.dairyName} Statement*\n${party.name} (${party.id})\n• Total Milk: ${s.totalL}L\n• Bill: ${INR(s.gross)} | Paid: ${INR(s.paid)}\n• *Net Due: ${INR(s.due)}*\nUPI: ${state.settings.upiId}`;
+    } else {
+      const s = getFarmerStats(party, from, to);
+      msg = `*${state.settings.dairyName} Kisaan Statement*\n${party.name} (${party.id})\n• Total Milk: ${s.totalL}L (Avg ${s.avgClr} CLR)\n• Gross: ${INR(s.gross)} | Paid: ${INR(s.totalPaid)}\n• *Pending: ${INR(s.due)}*`;
+    }
+    window.open(`https://wa.me/91${party.phone}?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  function exportPassbookCsv() {
+    const { from, to } = getPbRange();
+    const isCust = pbContext.type === 'customer';
+    const party = isCust ? state.customers.find(c => c.id === pbContext.id) : state.farmers.find(f => f.id === pbContext.id);
+    if (!party) return;
+    const rows = isCust ? [['Date','Morning_L','Morning_Extra','Evening_L','Evening_Extra']] : [['Date','Morning_L','Morning_CLR','Evening_L','Evening_CLR']];
+    const src = isCust ? state.deliveries : state.collections;
+    Object.keys(src).filter(dt => dt >= from && dt <= to).sort().forEach(dt => {
+      const m = src[dt]?.morning?.[party.id], e = src[dt]?.evening?.[party.id];
+      if (!m && !e) return;
+      if (isCust) rows.push([dt, m?.qty || 0, m?.extra || 0, e?.qty || 0, e?.extra || 0]);
+      else rows.push([dt, m?.rejected ? 0 : (m?.liters || 0), m?.clr || '', e?.rejected ? 0 : (e?.liters || 0), e?.clr || '']);
+    });
+    downloadCsvFile(rows, `Passbook_${party.id}.csv`);
+  }
+
+  // =========================================================================
+  // 11. CUSTOMER, FARMER & WALK-IN CRUD
+  // =========================================================================
+  function openCustomerModal(editId = '') {
+    if (editId) {
+      const c = state.customers.find(x => x.id === editId);
+      if (!c) return;
+      document.getElementById('custModalTitle').textContent = `Edit ${c.id}`;
+      document.getElementById('editCustId').value = c.id;
+      document.getElementById('custColony').value = c.colony;
+      document.getElementById('custHouse').value = c.house;
+      document.getElementById('custName').value = c.name;
+      document.getElementById('custPhone').value = c.phone;
+      document.getElementById('custMorn').value = c.morningQty;
+      document.getElementById('custEve').value = c.eveningQty;
+      document.getElementById('custRate').value = c.rate;
+      document.getElementById('custRoute').value = c.routeOrder || 1;
+      document.getElementById('custTrial').value = c.trialStatus || 'passed';
+      document.getElementById('custPaused').value = String(!!c.paused);
+    } else {
+      document.getElementById('custModalTitle').textContent = 'Add City Customer';
+      document.getElementById('editCustId').value = '';
+      document.getElementById('custColony').value = '';
+      document.getElementById('custHouse').value = '';
+      document.getElementById('custName').value = '';
+      document.getElementById('custPhone').value = '';
+      document.getElementById('custMorn').value = '1';
+      document.getElementById('custEve').value = '0.5';
+      document.getElementById('custRate').value = state.settings.sellRate || 60;
+      document.getElementById('custRoute').value = state.customers.length + 1;
+      document.getElementById('custTrial').value = 'trial';
+      document.getElementById('custPaused').value = 'false';
+    }
+    openModal('customerModal');
+  }
+
+  function saveCustomer(e) {
+    e.preventDefault();
+    const editId = document.getElementById('editCustId').value;
+    const obj = {
+      colony: document.getElementById('custColony').value.trim(),
+      house: document.getElementById('custHouse').value.trim(),
+      name: document.getElementById('custName').value.trim(),
+      phone: document.getElementById('custPhone').value.trim(),
+      morningQty: R2(document.getElementById('custMorn').value),
+      eveningQty: R2(document.getElementById('custEve').value),
+      rate: Number(document.getElementById('custRate').value) || 60,
+      routeOrder: Number(document.getElementById('custRoute').value) || 1,
+      trialStatus: document.getElementById('custTrial').value,
+      paused: document.getElementById('custPaused').value === 'true'
+    };
+    if (editId) {
+      const idx = state.customers.findIndex(x => x.id === editId);
+      if (idx > -1) state.customers[idx] = { ...state.customers[idx], ...obj };
+    } else {
+      state.customers.push({ id: `C-${String(state.customers.length + 1).padStart(2, '0')}`, startDate: activeDate, ...obj });
+    }
+    saveState();
+    closeModal('customerModal');
+    refreshAll();
+    showToast(`Saved ${obj.name} ✓`);
+  }
+
+  function openFarmerModal(editId = '') {
+    if (editId) {
+      const f = state.farmers.find(x => x.id === editId);
+      if (!f) return;
+      document.getElementById('farmModalTitle').textContent = `Edit ${f.id}`;
+      document.getElementById('editFarmId').value = f.id;
+      document.getElementById('farmVillage').value = f.village;
+      document.getElementById('farmName').value = f.name;
+      document.getElementById('farmPhone').value = f.phone;
+      document.getElementById('farmUpi').value = f.upi || '';
+      document.getElementById('farmCows').value = f.cows || 2;
+      document.getElementById('farmMorn').value = f.morningQty;
+      document.getElementById('farmEve').value = f.eveningQty;
+      document.getElementById('farmRate').value = f.rate;
+    } else {
+      document.getElementById('farmModalTitle').textContent = 'Add Gaon Kisaan';
+      document.getElementById('editFarmId').value = '';
+      document.getElementById('farmVillage').value = '';
+      document.getElementById('farmName').value = '';
+      document.getElementById('farmPhone').value = '';
+      document.getElementById('farmUpi').value = '';
+      document.getElementById('farmCows').value = '2';
+      document.getElementById('farmMorn').value = '15';
+      document.getElementById('farmEve').value = '15';
+      document.getElementById('farmRate').value = state.settings.buyRate || 35;
+    }
+    openModal('farmerModal');
+  }
+
+  function saveFarmer(e) {
+    e.preventDefault();
+    const editId = document.getElementById('editFarmId').value;
+    const obj = {
+      village: document.getElementById('farmVillage').value.trim(),
+      name: document.getElementById('farmName').value.trim(),
+      phone: document.getElementById('farmPhone').value.trim(),
+      upi: document.getElementById('farmUpi').value.trim(),
+      cows: Number(document.getElementById('farmCows').value) || 2,
+      morningQty: R2(document.getElementById('farmMorn').value),
+      eveningQty: R2(document.getElementById('farmEve').value),
+      rate: Number(document.getElementById('farmRate').value) || 35
+    };
+    if (editId) {
+      const idx = state.farmers.findIndex(x => x.id === editId);
+      if (idx > -1) state.farmers[idx] = { ...state.farmers[idx], ...obj };
+    } else {
+      state.farmers.push({ id: `F-${String(state.farmers.length + 1).padStart(2, '0')}`, ...obj });
+    }
+    saveState();
+    closeModal('farmerModal');
+    refreshAll();
+    showToast(`Saved ${obj.name} ✓`);
+  }
+
+  function openWalkinModal() {
+    document.getElementById('wiLiters').value = '1';
+    document.getElementById('wiRate').value = state.settings.sellRate || 60;
+    document.getElementById('wiNote').value = '';
+    openModal('walkinModal');
+  }
+
+  function saveWalkinSale(e) {
+    e.preventDefault();
+    const liters = R2(document.getElementById('wiLiters').value);
+    const rate = Number(document.getElementById('wiRate').value) || 60;
+    const mode = document.getElementById('wiMode').value;
+    const note = document.getElementById('wiNote').value.trim() || 'Gate Walk-in';
+    const amount = R2(liters * rate);
+    const id = 'WI-' + Date.now();
+    pushUndo();
+    state.walkinSales.unshift({ id, date: activeDate, shift: delivShift, liters, rate, amount, mode, note });
+    state.payments.unshift({ id: 'PAY-' + Date.now(), date: activeDate, partyType: 'walkin', partyId: id, partyName: `Walk-in Sale (${liters}L)`, kind: 'walkin', amount, mode, note, edited: false });
+    saveState();
+    closeModal('walkinModal');
+    refreshAll();
+    showToast(`Walk-in ${liters}L = ${INR(amount)} saved ✓`, true);
+  }
+
+  function setQuickAlertMsg(txt) { document.getElementById('quickAlertText').value = txt; }
+  function sendQuickAlertWa() { window.open(`https://wa.me/?text=${encodeURIComponent(document.getElementById('quickAlertText').value)}`, '_blank'); }
+
+  // =========================================================================
+  // 12. STUDIO: QR, HD CANVAS RECEIPT, 12 TEMPLATES, 8 CSVs, VAULT
+  // =========================================================================
+  function setStudioSub(sub) {
+    currentStudioSub = sub;
+    ['qr', 'templates', 'export', 'vault'].forEach(k => {
+      document.getElementById(`studioBtn-${k}`).classList.toggle('active', k === sub);
+      document.getElementById(`studioView-${k}`).classList.toggle('hidden', k !== sub);
+    });
+    renderStudioTab();
+  }
+
+  function renderStudioTab() {
+    if (currentStudioSub === 'qr') renderQrSetup();
+    if (currentStudioSub === 'templates') renderTemplatesTab();
+    if (currentStudioSub === 'vault') renderVaultTab();
+  }
+
+  function renderQrSetup() {
+    document.getElementById('darkModeToggle').checked = !!state.darkMode;
+    document.getElementById('setDairyName').value = state.settings.dairyName || '';
+    document.getElementById('setOwnerName').value = state.settings.ownerName || '';
+    document.getElementById('setOwnerPhone').value = state.settings.ownerPhone || '';
+    document.getElementById('setUpiId').value = state.settings.upiId || '';
+    document.getElementById('setBuyRate').value = state.settings.buyRate || 35;
+    document.getElementById('setSellRate').value = state.settings.sellRate || 60;
+    document.getElementById('setTotoRent').value = state.settings.totoRent || 8000;
+    document.getElementById('setLaunchBudget').value = state.settings.launchBudget || 15000;
+
+    const box = document.getElementById('qrPreviewBox');
+    const rem = document.getElementById('removeQrBtn');
+    if (state.settings.qrDataUrl) {
+      box.innerHTML = `<img src="${state.settings.qrDataUrl}" alt="QR" style="width:100%;height:100%;object-fit:contain;" />`;
+      rem.classList.remove('hidden');
+    } else {
+      box.innerHTML = `<span class="text-xs muted">No QR Uploaded Yet</span>`;
+      rem.classList.add('hidden');
+    }
+  }
+
+  function saveSettings() {
+    state.settings.dairyName = document.getElementById('setDairyName').value.trim() || 'Gaudhan Dairy Pro';
+    state.settings.ownerName = document.getElementById('setOwnerName').value.trim();
+    state.settings.ownerPhone = document.getElementById('setOwnerPhone').value.trim();
+    state.settings.upiId = document.getElementById('setUpiId').value.trim();
+    state.settings.buyRate = Number(document.getElementById('setBuyRate').value) || 35;
+    state.settings.sellRate = Number(document.getElementById('setSellRate').value) || 60;
+    state.settings.totoRent = Number(document.getElementById('setTotoRent').value) || 8000;
+    state.settings.launchBudget = Number(document.getElementById('setLaunchBudget').value) || 15000;
+    document.getElementById('hdrDairyName').textContent = state.settings.dairyName;
+    saveState();
+    showToast('Settings saved ✓');
+  }
+
+  function handleQrUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const max = 480;
+        let w = img.width, h = img.height;
+        if (w > max || h > max) {
+          if (w > h) { h = Math.round((h * max) / w); w = max; } else { w = Math.round((w * max) / h); h = max; }
+        }
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        state.settings.qrDataUrl = c.toDataURL('image/jpeg', 0.85);
+        saveState();
+        renderQrSetup();
+        showToast('QR Code saved ✓');
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  }
+
+  function removeQrImage() { state.settings.qrDataUrl = ''; saveState(); renderQrSetup(); showToast('QR removed'); }
+
+  function openFullscreenQrModal() {
+    document.getElementById('fsQrName').textContent = state.settings.dairyName;
+    document.getElementById('fsQrUpi').textContent = state.settings.upiId || 'Set UPI in Studio';
+    document.getElementById('fsQrHolder').innerHTML = state.settings.qrDataUrl
+      ? `<img src="${state.settings.qrDataUrl}" style="width:100%;height:100%;object-fit:contain;" />`
+      : `<div class="text-xs muted">No QR uploaded.<br/>Tap button below to upload.</div>`;
+    openModal('fullscreenQrModal');
+  }
+
+  function previewSampleBillCard() {
+    if (state.customers.length) generateQrBillCard(state.customers[0].id);
+    else showToast('Add a customer first to preview their bill.');
+  }
+
+  async function generateQrBillCard(custId) {
+    const c = state.customers.find(x => x.id === custId);
+    if (!c) return;
+    const { from, to } = monthStartEnd(activeMonth);
+    const s = getCustomerStats(c, from, to);
+
+    const canvas = document.getElementById('receiptCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+
+    // Emerald & Gold Header
+    const grad = ctx.createLinearGradient(0, 0, W, 180);
+    grad.addColorStop(0, '#064e3b');
+    grad.addColorStop(1, '#047857');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, 180);
+    ctx.fillStyle = '#fbbf24';
+    ctx.fillRect(0, 174, W, 6);
+
+    ctx.fillStyle = '#fde68a';
+    ctx.font = '800 20px sans-serif';
+    ctx.fillText('100% PURE COW MILK • MONTHLY BILL RECEIPT', 44, 52);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 42px sans-serif';
+    ctx.fillText(state.settings.dairyName, 44, 108);
+    ctx.fillStyle = '#d1fae5';
+    ctx.font = '600 22px sans-serif';
+    ctx.fillText(`Billing Month: ${activeMonth}`, 44, 148);
+
+    // Customer Card
+    ctx.fillStyle = '#f8faf9';
+    ctx.fillRect(40, 208, W - 80, 122);
+    ctx.strokeStyle = '#cbd5d0';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(40, 208, W - 80, 122);
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '800 30px sans-serif';
+    ctx.fillText(`${c.name} (${c.id})`, 62, 254);
+    ctx.fillStyle = '#475569';
+    ctx.font = '600 22px sans-serif';
+    ctx.fillText(`${c.colony} • ${c.house}`, 62, 290);
+    ctx.fillText(`Mobile: +91 ${c.phone}`, 62, 318);
+
+    // Table Rows
+    let y = 382;
+    const row = (l, v, b = false, col = '#0f172a') => {
+      ctx.fillStyle = col;
+      ctx.font = b ? '800 26px sans-serif' : '600 24px sans-serif';
+      ctx.fillText(l, 52, y);
+      ctx.textAlign = 'right';
+      ctx.fillText(v, W - 52, y);
+      ctx.textAlign = 'left';
+      y += 46;
+    };
+    row('Regular Milk Delivered:', `${s.regL} Liters`);
+    if (s.extraL > 0) row('Extra Milk Delivered:', `${s.extraL} Liters`);
+    row('Total Billed Quantity:', `${s.totalL} L @ ₹${c.rate}/L`, true);
+    row('Total Month Bill:', INR(s.gross));
+    row('Amount Paid:', `- ${INR(s.paid)}`, false, '#047857');
+
+    // Highlighted Net Payable
+    ctx.fillStyle = '#ecfdf5';
+    ctx.fillRect(40, y - 6, W - 80, 74);
+    ctx.strokeStyle = '#059669';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(40, y - 6, W - 80, 74);
+    y += 40;
+    row('NET PAYABLE DUE:', INR(s.due), true, '#064e3b');
+
+    // QR Code Block
+    y += 30;
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '800 24px sans-serif';
+    ctx.fillText('SCAN QR TO PAY VIA UPI', W / 2, y);
+
+    if (state.settings.qrDataUrl) {
+      await new Promise(res => {
+        const img = new Image();
+        img.onload = () => {
+          const sz = 280, x = (W - sz) / 2, qy = y + 20;
+          ctx.strokeStyle = '#047857';
+          ctx.lineWidth = 5;
+          ctx.strokeRect(x - 12, qy - 12, sz + 24, sz + 24);
+          ctx.drawImage(img, x, qy, sz, sz);
+          res();
+        };
+        img.onerror = res;
+        img.src = state.settings.qrDataUrl;
+      });
+    } else {
+      ctx.fillStyle = '#f1f5f9';
+      ctx.fillRect((W - 260) / 2, y + 20, 260, 240);
+      ctx.fillStyle = '#64748b';
+      ctx.font = '600 20px sans-serif';
+      ctx.fillText('Upload QR in Studio Tab', W / 2, y + 145);
+    }
+
+    ctx.fillStyle = '#047857';
+    ctx.font = '800 24px sans-serif';
+    ctx.fillText(`UPI ID: ${state.settings.upiId}`, W / 2, H - 36);
+    ctx.textAlign = 'left';
+
+    currentReceipt = {
+      dataUrl: canvas.toDataURL('image/png'),
+      phone: c.phone,
+      filename: `Bill_${c.id}_${activeMonth}.png`,
+      caption: `*${state.settings.dairyName}*\nNamaste ${c.name} ji (${c.id}),\n${activeMonth} Pure Cow Milk Bill:\n• Total Milk: ${s.totalL}L\n• Net Payable: *${INR(s.due)}*\nKripya QR ya UPI (${state.settings.upiId}) par payment karein. Dhanyawad!`
+    };
+    document.getElementById('receiptPreviewImg').src = currentReceipt.dataUrl;
+    openModal('qrReceiptModal');
+  }
+
+  async function shareReceiptCard() {
+    try {
+      const blob = await (await fetch(currentReceipt.dataUrl)).blob();
+      const file = new File([blob], currentReceipt.filename, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: 'Dairy Bill', text: currentReceipt.caption });
+        return;
+      }
+    } catch (e) {}
+    downloadReceiptPng();
+    sendReceiptTextOnly();
+  }
+
+  function downloadReceiptPng() {
+    const a = document.createElement('a');
+    a.href = currentReceipt.dataUrl;
+    a.download = currentReceipt.filename;
+    a.click();
+    showToast('HD Bill PNG downloaded ✓');
+  }
+
+  function sendReceiptTextOnly() {
+    window.open(`https://wa.me/91${currentReceipt.phone}?text=${encodeURIComponent(currentReceipt.caption)}`, '_blank');
+  }
+
+  // ---- 12+ TEMPLATES ----
+  function renderTemplatesTab() {
+    const sel = document.getElementById('tplPartySelect');
+    const prev = sel.value;
+    let opts = '';
+    state.customers.forEach(c => { opts += `<option value="C|${c.id}">Customer: ${c.id} ${escHtml(c.name)} (${escHtml(c.colony)})</option>`; });
+    state.farmers.forEach(f => { opts += `<option value="F|${f.id}">Kisaan: ${f.id} ${escHtml(f.name)} (${escHtml(f.village)})</option>`; });
+    sel.innerHTML = opts || `<option value="NONE">Sample Preview</option>`;
+    if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+
+    const { from, to } = monthStartEnd(activeMonth);
+    let v = { dairy: state.settings.dairyName, upi: state.settings.upiId, month: activeMonth, name: 'Rajesh Singh', colony: 'Satyendra Nagar', liters: '30', bill: '1800', paid: '500', due: '1300', phone: '' };
+    const val = sel.value;
+    if (val.startsWith('C|')) {
+      const c = state.customers.find(x => x.id === val.split('|')[1]);
+      if (c) {
+        const s = getCustomerStats(c, from, to);
+        v = { ...v, name: c.name, colony: c.colony, liters: String(s.totalL), bill: String(s.gross), paid: String(s.paid), due: String(s.due), phone: c.phone };
+      }
+    } else if (val.startsWith('F|')) {
+      const f = state.farmers.find(x => x.id === val.split('|')[1]);
+      if (f) {
+        const s = getFarmerStats(f, from, to);
+        v = { ...v, name: f.name, colony: f.village, liters: String(s.totalL), bill: String(s.gross), paid: String(s.totalPaid), due: String(s.due), phone: f.phone };
+      }
+    }
+
+    document.getElementById('templatesList').innerHTML = getDefaultTemplates().map(t => {
+      let msg = t.body;
+      Object.keys(v).forEach(k => { msg = msg.replaceAll(`{${k}}`, v[k]); });
+      const tid = `tplTxt_${t.id}`;
+      return `
+        <div class="card">
+          <div class="row-between mb-1">
+            <span class="badge badge-emerald">${t.category}</span>
+          </div>
+          <div class="text-sm font-extrabold mb-2">${escHtml(t.title)}</div>
+          <textarea id="${tid}" class="textarea text-xs mb-2" rows="4">${escHtml(msg)}</textarea>
+          <div class="grid-2">
+            <button class="btn btn-sm btn-whatsapp" onclick="sendTplWa('${tid}','${v.phone}')">Send on WhatsApp</button>
+            <button class="btn btn-sm btn-ghost" onclick="copyText(document.getElementById('${tid}').value)">Copy Text</button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function sendTplWa(tid, phone) {
+    const txt = document.getElementById(tid).value;
+    window.open(phone ? `https://wa.me/91${phone}?text=${encodeURIComponent(txt)}` : `https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+  }
+
+  function copyText(txt) {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('Copied to clipboard ✓');
+  }
+
+  // ---- 8-FORMAT CSV STUDIO ----
+  function setExportRangeMode(mode) {
+    exportRangeMode = mode;
+    document.getElementById('expRangeMonthBtn').className = `seg-btn ${mode === 'month' ? 'active' : ''}`;
+    document.getElementById('expRangeCustomBtn').className = `seg-btn ${mode === 'custom' ? 'active' : ''}`;
+    document.getElementById('expMonthWrap').classList.toggle('hidden', mode !== 'month');
+    document.getElementById('expCustomWrap').classList.toggle('hidden', mode !== 'custom');
+  }
+
+  function downloadCsvFile(rows, filename) {
+    const csv = '\uFEFF' + rows.map(r => r.map(csvCell).join(',')).join('\n');
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast(`Exported ${filename} ✓`);
+  }
+
+  function exportCsv(type) {
+    const mStr = document.getElementById('csvMonth').value || activeMonth;
+    const range = exportRangeMode === 'month' ? monthStartEnd(mStr) : { from: document.getElementById('csvFrom').value || activeDate, to: document.getElementById('csvTo').value || activeDate, days: 31 };
+
+    if (type === 'attendance') {
+      const mInfo = monthStartEnd(mStr);
+      const dayCols = Array.from({ length: mInfo.days }, (_, i) => `D${i + 1}`);
+      const rows = [['Cust_ID','Name','Colony','Shift',...dayCols,'Total_L','Bill_INR','Paid_INR','Due_INR']];
+      state.customers.forEach(c => {
+        const st = getCustomerStats(c, mInfo.from, mInfo.to);
+        ['morning', 'evening'].forEach(sh => {
+          const marks = dayCols.map((_, i) => {
+            const dt = `${mStr}-${String(i + 1).padStart(2, '0')}`;
+            const rec = state.deliveries[dt]?.[sh]?.[c.id];
+            if (!rec) return '';
+            return rec.status === 'absent' ? 'X' : (rec.extra > 0 ? `✓+${rec.extra}` : '✓');
+          });
+          rows.push([c.id, c.name, c.colony, sh.toUpperCase(), ...marks, sh === 'morning' ? st.totalL : '', sh === 'morning' ? st.gross : '', sh === 'morning' ? st.paid : '', sh === 'morning' ? st.due : '']);
+        });
+      });
+      downloadCsvFile(rows, `1_Attendance_Matrix_${mStr}.csv`);
+    }
+    if (type === 'customers') {
+      const rows = [['Route','Cust_ID','Name','Colony','House','Mobile','Morning_L','Evening_L','Rate','Trial_Status','Active']];
+      state.customers.forEach(c => rows.push([c.routeOrder, c.id, c.name, c.colony, c.house, c.phone, c.morningQty, c.eveningQty, c.rate, c.trialStatus, c.paused ? 'Paused' : 'Active']));
+      downloadCsvFile(rows, `2_Customer_Directory_${getTodayStr()}.csv`);
+    }
+    if (type === 'customer_bills') {
+      const rows = [['Cust_ID','Name','Colony','Regular_L','Extra_L','Trial_Void_L','Total_L','Bill_INR','Paid_INR','Due_INR']];
+      state.customers.forEach(c => {
+        const s = getCustomerStats(c, range.from, range.to);
+        rows.push([c.id, c.name, c.colony, s.regL, s.extraL, s.trialVoidL, s.totalL, s.gross, s.paid, s.due]);
+      });
+      downloadCsvFile(rows, `3_Customer_Bills_${range.from}_to_${range.to}.csv`);
+    }
+    if (type === 'kisaan_daily') {
+      const rows = [['Date','Shift','Farmer_ID','Name','Village','Liters','CLR','Purity','Value_INR']];
+      Object.keys(state.collections).filter(dt => dt >= range.from && dt <= range.to).sort().forEach(dt => {
+        ['morning', 'evening'].forEach(sh => {
+          state.farmers.forEach(f => {
+            const rec = state.collections[dt]?.[sh]?.[f.id];
+            if (!rec) return;
+            const lit = rec.rejected ? 0 : R2(rec.liters);
+            const pur = rec.rejected ? 'REJECTED' : (rec.clr >= 28 ? 'PURE' : (rec.clr >= 27 ? 'BORDERLINE' : 'LOW_CLR'));
+            rows.push([dt, sh.toUpperCase(), f.id, f.name, f.village, lit, rec.clr, pur, R2(lit * f.rate)]);
+          });
+        });
+      });
+      downloadCsvFile(rows, `4_Kisaan_Daily_CLR_${range.from}_to_${range.to}.csv`);
+    }
+    if (type === 'kisaan_payouts') {
+      const rows = [['Farmer_ID','Name','Village','Total_L','Avg_CLR','Gross_INR','Advances_INR','Paid_INR','Net_Payable_INR','UPI_ID']];
+      state.farmers.forEach(f => {
+        const s = getFarmerStats(f, range.from, range.to);
+        rows.push([f.id, f.name, f.village, s.totalL, s.avgClr, s.gross, s.advances, s.payouts, s.due, f.upi || '']);
+      });
+      downloadCsvFile(rows, `5_Kisaan_Payouts_${range.from}_to_${range.to}.csv`);
+    }
+    if (type === 'payments') {
+      const rows = [['Txn_ID','Date','Party','Type','Mode','Amount_INR','Edited','Running_Cash_INR','Note']];
+      let run = 0;
+      state.payments.filter(p => p.date >= range.from && p.date <= range.to).sort((a, b) => a.date.localeCompare(b.date)).forEach(p => {
+        run = R2(run + (p.partyType === 'farmer' ? -Number(p.amount) : Number(p.amount)));
+        rows.push([p.id, p.date, p.partyName, p.kind, p.mode, p.amount, p.edited ? 'Yes' : 'No', run, p.note]);
+      });
+      downloadCsvFile(rows, `6_Payment_Cashbook_${range.from}_to_${range.to}.csv`);
+    }
+    if (type === 'expenses') {
+      const rows = [['Date','Category','Type','Description','Mode','Amount_INR']];
+      state.expenses.filter(e => e.date >= range.from && e.date <= range.to).forEach(e => rows.push([e.date, e.category, e.bucket, e.description, e.mode, e.amount]));
+      downloadCsvFile(rows, `7_Expenses_Launch_${range.from}_to_${range.to}.csv`);
+    }
+    if (type === 'reconciliation') {
+      const rows = [['Date','Village_Collected_L','City_Sold_L','Walkin_L','Variance_L','Revenue_INR','COGS_INR','Gross_Margin_INR']];
+      const allDates = new Set([...Object.keys(state.deliveries), ...Object.keys(state.collections)]);
+      [...allDates].filter(dt => dt >= range.from && dt <= range.to).sort().forEach(dt => {
+        const m = getShiftRecon(dt, 'morning'), e = getShiftRecon(dt, 'evening');
+        const coll = R2(m.collected + e.collected), sold = R2(m.delivered + e.delivered), wi = R2(m.walkin + e.walkin);
+        const rev = R2((sold + wi) * (state.settings.sellRate || 60)), cogs = R2(coll * (state.settings.buyRate || 35));
+        rows.push([dt, coll, sold, wi, R2(coll - sold - wi), rev, cogs, R2(rev - cogs)]);
+      });
+      downloadCsvFile(rows, `8_Daily_Recon_PnL_${range.from}_to_${range.to}.csv`);
+    }
+  }
+
+  // ---- DATA VAULT ----
+  function renderVaultTab() {
+    const kb = (new Blob([localStorage.getItem(STORAGE_KEY) || '']).size / 1024);
+    document.getElementById('vaultKb').textContent = `${kb.toFixed(1)} KB`;
+    document.getElementById('vaultBar').style.width = `${Math.min(100, Math.max(2, (kb / 5120) * 100))}%`;
+    document.getElementById('lastBackupText').textContent = state.lastBackupAt ? new Date(state.lastBackupAt).toLocaleString() : 'Never';
+    const b = document.getElementById('backupAgeBadge');
+    b.textContent = state.lastBackupAt ? 'Backed Up ✓' : 'Backup Needed';
+    b.className = `badge ${state.lastBackupAt ? 'badge-emerald' : 'badge-gold'}`;
+  }
+
+  function downloadJsonBackup() {
+    state.lastBackupAt = Date.now();
+    saveState();
+    const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = `Gaudhan_Dairy_Pro_Backup_${getTodayStr()}.json`;
+    a.click(); URL.revokeObjectURL(url);
+    renderVaultTab();
+    showToast('Full JSON Backup downloaded ✓');
+  }
+
+  function restoreJsonBackup(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (!parsed || !Array.isArray(parsed.customers)) { showToast('Invalid JSON backup!'); return; }
+        state = parsed;
+        saveState();
+        toggleDarkMode(state.darkMode);
+        refreshAll();
+        showToast('Backup restored ✓');
+      } catch (err) { showToast('Error reading JSON'); }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  }
+
+  function clearDemoDataFresh() {
+    state = {
+      version: 4,
+      isDemo: false,
+      demoBannerDismissed: true,
+      darkMode: state.darkMode,
+      lastBackupAt: state.lastBackupAt,
+      settings: { ...state.settings },
+      customers: [],
+      farmers: [],
+      deliveries: {},
+      collections: {},
+      walkinSales: [],
+      payments: [],
+      expenses: []
+    };
+    saveState();
+    closeModal('clearDemoModal');
+    refreshAll();
+    showToast('Fresh ledger ready! QR & Settings preserved.');
+  }
+
+  // =========================================================================
+  // 13. BOOTSTRAP
+  // =========================================================================
+  function refreshCurrentTab() {
+    if (activeTab === 'home') renderHomeTab();
+    if (activeTab === 'delivery') renderDeliveryTab();
+    if (activeTab === 'gaon') renderGaonTab();
+    if (activeTab === 'hisab') renderHisabTab();
+    if (activeTab === 'studio') renderStudioTab();
+  }
+
+  function refreshAll() {
+    document.getElementById('hdrDairyName').textContent = state.settings.dairyName || 'Gaudhan Dairy Pro';
+    document.getElementById('demoBanner').classList.toggle('hidden', !state.isDemo || state.demoBannerDismissed);
+    refreshCurrentTab();
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    if (state.darkMode) document.documentElement.classList.add('dark');
+    syncInputs();
+    refreshAll();
+  });
+</script>
+</body>
+</html>
